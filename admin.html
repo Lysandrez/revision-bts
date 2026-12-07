@@ -16,17 +16,22 @@ h1{font-size:clamp(30px,6vw,44px);margin:0 0 6px}
 a{color:inherit}
 </style></head><body><main>
 <h1>Qui utilise l'appli ?</h1>
-<p style="color:var(--soft)" id="st">Chargement…</p>
+<p style="color:var(--soft)" id="st">Page réservée. Entre le mot de passe.</p>
+<form id="f" style="display:flex;gap:8px;flex-wrap:wrap;margin:20px 0"><input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" style="flex:1 1 200px;font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1px solid #ccc;padding:8px 14px;background:var(--bg);color:var(--ink)"><button style="font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:2px solid #111;background:#ffe600;color:#111;padding:8px 20px;cursor:pointer">Voir les stats</button></form>
 <div class="g" id="g"></div>
 <p><a href="./">← Retour à l'appli</a></p>
 </main>
 <script>
 {
 const SB='https://ebsbtbihvbnxqokvoifq.supabase.co',SK='sb_publishable_sE84N2_YwXSUwnSrM3iOVw_usKDbwD3';
-fetch(SB+'/rest/v1/rpc/stats',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(r=>{
-  const d=r[0];const items=[[d.total,'personnes au total'],[d.actifs_24h,'actives sur 24 h'],[d.actifs_7j,'actives sur 7 jours'],[d.avec_pseudo,'au classement']];
+const st=document.getElementById('st'),f=document.getElementById('f'),pw=document.getElementById('pw');
+const load=p=>fetch(SB+'/rest/v1/rpc/stats',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({p_pass:p})}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(r=>{
+  try{sessionStorage.setItem('bts_admin',p)}catch(e){}
+  f.hidden=true;const d=r[0];const items=[[d.total,'personnes au total'],[d.actifs_24h,'actives sur 24 h'],[d.actifs_7j,'actives sur 7 jours'],[d.avec_pseudo,'au classement']];
   document.getElementById('g').innerHTML=items.map(x=>`<div class="s"><b>${Number(x[0])}</b><span>${x[1]}</span></div>`).join('');
-  document.getElementById('st').textContent='Une personne = un téléphone ou un ordinateur qui a ouvert l\'appli.';
-}).catch(()=>{document.getElementById('st').textContent='Impossible de charger les stats. As-tu bien lancé le fichier supabase.sql ?'});
+  st.textContent='Une personne = un téléphone ou un ordinateur qui a ouvert l\'appli.';
+}).catch(()=>{st.textContent='Mot de passe incorrect (ou base non configurée).';try{sessionStorage.removeItem('bts_admin')}catch(e){}});
+f.onsubmit=e=>{e.preventDefault();if(pw.value)load(pw.value)};
+let saved=null;try{saved=sessionStorage.getItem('bts_admin')}catch(e){}if(saved)load(saved);
 }
 </script></body></html>

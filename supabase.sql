@@ -42,21 +42,28 @@ language sql security definer set search_path = public as $$
   select id, pseudo, survival from players where pseudo is not null and survival <> '{}'::jsonb;
 $$;
 
--- Statistiques pour la page admin
-create or replace function stats()
+-- Statistiques pour la page admin, protégées par mot de passe
+-- Remplace MOT_DE_PASSE par ton mot de passe avant de lancer ce bloc (il n'est jamais écrit dans le dépôt).
+drop function if exists stats();
+create or replace function stats(p_pass text)
 returns table (total bigint, actifs_7j bigint, actifs_24h bigint, avec_pseudo bigint)
-language sql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public as $$
+begin
+  if p_pass is distinct from 'MOT_DE_PASSE' then
+    raise exception 'mot de passe incorrect' using errcode = '28000';
+  end if;
+  return query
   select count(*),
          count(*) filter (where updated_at > now() - interval '7 days'),
          count(*) filter (where updated_at > now() - interval '24 hours'),
          count(*) filter (where pseudo is not null)
   from players;
-$$;
+end $$;
 
 grant execute on function save_player(uuid, uuid, text, jsonb, jsonb) to anon;
 grant execute on function get_player(uuid, uuid) to anon;
 grant execute on function leaderboard() to anon;
-grant execute on function stats() to anon;
+grant execute on function stats(text) to anon;
 
 -- Ton record actuel (repris de l'ancienne version de l'appli)
 insert into players (id, secret, pseudo, survival)
