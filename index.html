@@ -108,6 +108,19 @@ a{color:inherit}
 .board li b.n{width:28px;flex:none;color:var(--soft)}
 .board li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board li.me{outline:2px solid var(--ink)}
+.subj{display:flex;gap:8px;overflow-x:auto;padding:16px 0 14px;scrollbar-width:none}
+.subj button{flex:none;display:flex;align-items:center;gap:8px;border-radius:30px;padding:8px 16px;white-space:nowrap}
+.subj .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.subj button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qhead .prim{flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:16px;min-height:104px;border:1px solid var(--line);border-left:5px solid var(--c)}
+.tile .tn{font-weight:700;line-height:1.2}
+.tile .tm{font-size:13px;color:var(--soft);font-weight:500}
+.tile .ts{margin-top:auto;font-size:13px;font-weight:800;padding:2px 10px;border-radius:20px;background:var(--plane)}
+.tile.done .ts{background:var(--c);color:#fff}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* fiches */
 .fiche{max-width:760px;margin:0 auto}
 .fnav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;margin-bottom:8px;scrollbar-width:none}
@@ -1292,7 +1305,7 @@ function fiche(s){
   view='fiche';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==='fiche'));
   const r=md(FICHE[s]);
   app.innerHTML=`<article class="fiche" style="--c:${COL[s]}"><button class="ghost" id="bk" style="display:flex;margin-bottom:14px">← Toutes les fiches</button><span class="chip">${esc(S[s].n)}</span><h1 style="margin-top:8px">${esc(S[s].n)}</h1><nav class="fnav">${r.secs.map(x=>`<a href="#${x[0]}">${esc(x[1])}</a>`).join('')}</nav>${r.h}<div class="row" style="margin-top:10px"><button class="prim" id="gq">S'entraîner en quiz</button><button id="gf">Flashcards</button></div></article>`;
-  document.getElementById('bk').onclick=ficheHome;document.getElementById('gq').onclick=()=>{tab('quiz');document.getElementById('q-'+s)?.scrollIntoView()};document.getElementById('gf').onclick=()=>{tab('flash');flash(s)};
+  document.getElementById('bk').onclick=ficheHome;document.getElementById('gq').onclick=()=>{store.qsub=s;tab('quiz')};document.getElementById('gf').onclick=()=>{tab('flash');flash(s)};
   app.querySelectorAll('.fnav a').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({behavior:'smooth'})});
   window.scrollTo(0,0);
 }
@@ -1307,11 +1320,19 @@ function home(){
   </div><h2>Tes matières</h2><div class="grid">${K.map(s=>{const p=prog(s);return`<div class="card sj" style="--c:${COL[s]}"><span class="chip">${esc(S[s].n)}</span><div class="meter"><i style="width:${p.avg==null?0:p.avg*5}%"></i></div><small class="sub">${p.avg==null?'Pas encore de note':'Moyenne '+p.avg.toFixed(1)+'/20'} · ${p.done}/${p.n} quiz</small><div class="row"><button class="prim" data-go="quiz" data-s="${s}">Quiz</button><button data-go="flash" data-s="${s}">Flashcards</button><button data-go="fi" data-s="${s}">Fiche</button></div></div>`}).join('')}</div>`;
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='fi')return fiche(b.dataset.s);tab(b.dataset.go);if(b.dataset.go==='flash')flash(b.dataset.s);else document.getElementById('q-'+b.dataset.s)?.scrollIntoView()});
 }
-function quizList(){
-  app.innerHTML=`<h1>Quiz</h1><p class="sub">6 à 10 questions par quiz, note sur 20. Ta meilleure note est gardée : refais-les jusqu'à 20.</p><div class="grid" style="margin-top:16px">${K.map(s=>`<div class="card sj" id="q-${s}" style="--c:${COL[s]}"><span class="chip">${esc(S[s].n)}</span>${S[s].quiz.map((z,i)=>{const b=best(s,i);return`<div class="qz"><div>${esc(z[0])}<br><small>${b==null?'Jamais fait':'Meilleure note'}</small> ${b!=null?`<span class="tag ${b>=16?'ok':''}">${b}/20</span>`:''}</div><button class="prim" data-s="${s}" data-i="${i}">${b==null?'Commencer':'Refaire'}</button></div>`}).join('')}<button data-mix="${s}">Quiz mélangé (toute la matière)</button></div>`).join('')}</div>`;
-  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>runQuiz(b.dataset.s,+b.dataset.i));
-  app.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>runQuiz(b.dataset.mix,-1));
+function quizList(sel){
+  sel=sel||store.qsub||K[0];store.qsub=sel;
+  const qs=S[sel].quiz,done=qs.filter((z,i)=>best(sel,i)!=null).length,avg=done?qs.reduce((a,z,i)=>a+(best(sel,i)||0),0)/done:null;
+  app.innerHTML=`<h1>Quiz</h1><p class="sub">Choisis une matière, puis un quiz. Ta meilleure note est gardée.</p>
+  <div class="subj" role="tablist">${K.map(s=>`<button role="tab" aria-selected="${s===sel}" data-sub="${s}" style="--c:${COL[s]}"><span class="dot"></span>${esc(S[s].n)}</button>`).join('')}</div>
+  <div class="qhead" style="--c:${COL[sel]}"><div><h2 style="margin:0">${esc(S[sel].n)}</h2><small class="sub">${done}/${qs.length} quiz faits${avg!=null?' · moyenne '+avg.toFixed(1)+'/20':''}</small></div><button class="prim" data-mix="${sel}">Quiz mélangé</button></div>
+  <div class="meter" style="--c:${COL[sel]};margin:8px 0 16px"><i style="width:${done/qs.length*100}%"></i></div>
+  <div class="tiles" style="--c:${COL[sel]}">${qs.map((z,i)=>{const b=best(sel,i);return`<button class="tile${b!=null?' done':''}" data-i="${i}"><span class="tn">${esc(z[0])}</span><span class="tm">${z[1].length} questions</span><span class="ts">${b==null?'À faire':b+'/20'}</span></button>`}).join('')}</div>`;
+  app.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{save();quizList(b.dataset.sub)});
+  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>runQuiz(sel,+b.dataset.i));
+  app.querySelector('[data-mix]').onclick=()=>runQuiz(sel,-1);
 }
+
 function runQuiz(s,i){
   const qs=i<0?shuffle(allQ(s).map(x=>x.q)).slice(0,10):shuffle(S[s].quiz[i][1]);
   const title=i<0?'Quiz mélangé':S[s].quiz[i][0];let k=0,ok=0;const errs=[];
