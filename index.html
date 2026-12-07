@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révisions BTS Communication : fiches, quiz et flashcards</title>
+<meta name="description" content="Révise le BTS Communication 1re année : fiches de cours, quiz notés sur 20, flashcards et mode survie avec classement. Stratégie de com, culture de la com, CEJM, anglais, espagnol.">
+<meta name="theme-color" content="#ffe600">
+<link rel="canonical" href="https://lysandrez.github.io/revision-bts/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Révisions BTS Com">
+<meta property="og:title" content="Révisions BTS Com : fiches, quiz et flashcards">
+<meta property="og:description" content="Fiches, quiz notés, flashcards et mode survie avec classement pour réviser le BTS Communication.">
+<meta property="og:url" content="https://lysandrez.github.io/revision-bts/">
+<meta property="og:image" content="https://lysandrez.github.io/revision-bts/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lysandrez.github.io/revision-bts/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: coach de révision, direct, motivant, sans bruit
+   IDEA: un carnet de révision d'appli mobile — chaque matière a sa couleur, comme des intercalaires
+   PICTURE: la grille des matières en intercalaires colorés avec leur jauge, puis l'écran de jeu plein cadre
+   COLOUR and TYPE: blanc, encre noire, intercalaires de couleur par matière, jaune sécurité pour l'action ; Hanken Grotesk
+   LAYOUT: barre d'onglets en haut sur ordinateur, en bas sur mobile ; une colonne pour jouer et lire */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f2f2ef);--soft:light-dark(#5d5d58,#a9a9a3);--plane:light-dark(#f1f1ee,#1e1e1d);--line:light-dark(#e2e2dd,#2f2f2d);--acc:#ffe600;--good:light-dark(#16803c,#5fd383);--bad:light-dark(#c0261d,#ff7b72);--c:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px;margin-right:auto;white-space:nowrap}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--acc);border:2px solid #111;display:inline-block}
+nav#tabs{display:flex;gap:4px}
+nav#tabs button{border:0;background:none;border-radius:10px;padding:8px 14px;color:var(--soft);font-weight:600;display:flex;align-items:center;gap:8px}
+nav#tabs button svg{width:20px;height:20px;flex:none}
+nav#tabs button[aria-selected=true]{color:var(--ink);background:var(--plane)}
+@media(max-width:760px){
+ header.top{backdrop-filter:none;background:var(--bg)}
+ nav#tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;z-index:30}
+ nav#tabs button{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;min-width:0;flex:1}
+ nav#tabs button[aria-selected=true]{background:none;color:var(--ink)}
+ nav#tabs button[aria-selected=true] svg{color:#111;background:var(--acc);border-radius:8px;padding:2px;width:28px}
+}
+main.wrap{padding-top:clamp(28px,5vw,44px);padding-bottom:40px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(21px,3vw,26px);margin:0 0 12px;line-height:1.15;text-wrap:balance}
+h3{margin:0;font-size:18px;line-height:1.2}
+.sub{color:var(--soft);margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px 16px;font-weight:600}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button:disabled{cursor:default}
+.prim{background:var(--acc);color:#111;border-color:#111}
+.ghost{background:var(--plane);border-color:transparent}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:end;margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--plane);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:clamp(22px,4vw,30px);line-height:1.1;white-space:nowrap}
+.stat span{color:var(--soft);font-size:13px;line-height:1.3;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--bg);position:relative;overflow:hidden}
+.card.sj{border-top:6px solid var(--c)}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;background:color-mix(in srgb,var(--c) 16%,var(--bg));color:var(--ink);white-space:nowrap}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.meter{height:8px;background:var(--plane);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--c);border-radius:6px;transition:width .4s}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>button{flex:1 1 auto}
+.qz{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.qz small{color:var(--soft)}
+.qz button{flex:none;min-width:110px}
+.tag{font-size:13px;padding:2px 10px;border-radius:20px;background:var(--plane);white-space:nowrap;font-weight:700}
+.tag.ok{background:var(--good);color:var(--bg)}
+.play{max-width:720px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:14px;margin-bottom:10px;flex-wrap:wrap}
+.q{font-size:clamp(20px,3.2vw,26px);font-weight:700;line-height:1.3;margin:12px 0 18px;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px 16px;font-size:17px;font-weight:500;display:flex;gap:12px;align-items:flex-start;border-radius:14px;transition:transform .12s}
+.opt:not(:disabled):active{transform:scale(.98)}
+.opt kbd{font:700 14px "Hanken Grotesk";background:var(--plane);border-radius:7px;padding:2px 9px;flex:none}
+.opt.right{border:2px solid var(--good);background:color-mix(in srgb,var(--good) 10%,var(--bg))}
+.opt.wrong{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--plane)}
+.fb strong.g{color:var(--good)}.fb strong.r{color:var(--bad)}
+.big{font-size:clamp(60px,14vw,104px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.errs{padding-left:20px}.errs li{margin-bottom:10px}
+.flip{perspective:1200px;height:min(320px,52vh);margin:10px 0 16px;cursor:pointer}
+.fc{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:clamp(20px,3vw,26px);font-weight:700;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--bg))}
+.face.back{transform:rotateY(180deg);background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500;font-size:clamp(17px,2.4vw,20px)}
+.face small{position:absolute;bottom:14px;left:0;right:0;font-size:12px;font-weight:500;opacity:.6}
+.lives{font-size:clamp(48px,10vw,64px);font-weight:800;line-height:1}
+select,input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+a{color:inherit}
+.board{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.board li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--plane)}
+.board li b.n{width:28px;flex:none;color:var(--soft)}
+.board li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board li.me{outline:2px solid var(--ink)}
+/* fiches */
+.fiche{max-width:760px;margin:0 auto}
+.fnav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;margin-bottom:8px;scrollbar-width:none}
+.fnav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:20px;background:var(--plane)}
+.fiche section{border-top:1px solid var(--line);padding:22px 0}
+.fiche h2{display:flex;gap:10px;align-items:baseline}
+.fiche h2 em{font-style:normal;color:var(--c);font-weight:800}
+.fiche h4{margin:18px 0 6px;font-size:17px}
+.fiche p{margin:8px 0}
+.fiche ul,.fiche ol{padding-left:22px;margin:8px 0}
+.fiche li{margin:4px 0}
+.fiche .tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:12px}
+.fiche table{border-collapse:collapse;width:100%;font-size:15px}
+.fiche th,.fiche td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.fiche th{background:var(--plane);font-size:14px}
+.fiche tr:last-child td{border-bottom:0}
+.fiche .warn{background:color-mix(in srgb,var(--bad) 9%,var(--bg));border-left:4px solid var(--bad);padding:10px 14px;border-radius:8px;margin:12px 0}
+.fiche .ex{background:color-mix(in srgb,var(--c) 10%,var(--bg));border-left:4px solid var(--c);padding:10px 14px;border-radius:8px;margin:12px 0}
+@media(max-width:600px){.fiche table{font-size:14px}.fiche th,.fiche td{padding:8px}.qz{flex-wrap:wrap}.qz button{width:100%}}
+@media(prefers-reduced-motion:reduce){.fc,.meter i,.opt{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<div class="brand"><img src="favicon.svg" alt="" width="30" height="30">Révisions BTS</div>
+<nav role="tablist" id="tabs">
+<button data-v="home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Accueil</button>
+<button data-v="fiche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>Fiches</button>
+<button data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Quiz</button>
+<button data-v="flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Cartes</button>
+<button data-v="surv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Survie</button>
+</nav></div></header>
+<main class="wrap" id="app"></main>
+
+<script>
+{
+const COL={strat:'#2f6bff',cult:'#e5484d',sol:'#12a594',cejm:'#8e4ec6',ang:'#f76b15',esp:'#d6409f'};
+const FICHE={
+strat:`## Analyser la demande de l'annonceur
+Toute stratégie commence par reformuler le **vrai besoin** : la demande exprimée (« je veux un compte Insta ») cache souvent un problème plus profond (« personne ne me connaît »).
+Le **brief** est le document que l'annonceur remet à l'agence : contexte, problème, objectifs, cibles, budget, délais, contraintes.
+| Question | Ce qu'on cherche | Blackstore |
+| Qui ? | L'annonceur, son secteur | Chaîne lifestyle multimarques, groupe Intersport |
+| Quoi ? | Le problème de com | Magasin trop peu connu après plus d'un an |
+| Où ? | La zone | La Roche-sur-Yon, centre commercial des Flâneries |
+| Quand ? | Délais, saisonnalité | Ouverture en mars 2024 |
+| Combien ? | Le budget | À demander s'il manque |
+| Pourquoi ? | L'objectif final | Devenir la référence lifestyle locale |
+! Demande exprimée ≠ besoin réel : à l'examen, distingue toujours les deux.
+## La marque
+| Notion | Définition | Question clé |
+| Notoriété | Degré de connaissance de la marque | Est-ce qu'on me connaît ? |
+| Image | Ce que le public pense de la marque (perçue, subjective) | Qu'est-ce qu'on pense de moi ? |
+| Réputation | Opinion collective partagée publiquement | Qu'est-ce qu'on dit de moi ? |
+#### Les niveaux de notoriété
+1. **Top of mind** : la marque citée en premier, spontanément.
+2. **Spontanée** : citée sans aide.
+3. **Assistée** : reconnue dans une liste proposée.
+#### L'identité de marque (ce que la marque émet)
+- **Physique / visuelle** : nom, logo, couleurs, typographie, slogan, packaging, magasin.
+- **Culturelle** : valeurs, histoire, mission.
+- **Sonore (audio-branding)** : logo sonore, jingle, musique en magasin. Être reconnu sans être vu, mieux mémorisé.
+#### Le positionnement
+La place que la marque veut occuper dans l'esprit de sa cible face aux concurrents.
+> Blackstore : enseigne lifestyle multimarques accessible, entre streetwear et casual premium.
+! Identité = émise par la marque ; image = perçue par le public. Une forte notoriété ne garantit pas une bonne image.
+## Les acteurs de la communication
+La chaîne : **annonceur → agence → régie → média / support → cible**, avec des prestataires qui fabriquent.
+| Acteur | Rôle | Exemple |
+| Annonceur | Communique et paie | Blackstore, une mairie |
+| Agence de communication | Conseille l'annonceur : analyse sa demande, recommande une stratégie et crée les messages | Agence locale, Publicis |
+| Agence média | Choisit les médias, achète l'espace | Centrale d'achat |
+| Régie | Vend l'espace d'un média | Régie d'un journal |
+| Média / support | Diffuse le message | Radio / NRJ |
+| Prestataires | Fabriquent | Imprimeur, photographe |
+1. L'annonceur rédige le **brief**.
+2. Les agences répondent, parfois en **compétition**.
+3. L'agence présente une **recommandation**.
+4. L'annonceur valide, l'agence produit avec les prestataires.
+! L'agence ACHÈTE l'espace, la régie le VEND. Média (la radio) ≠ support (NRJ).
+## La gestion de projet
+Livrer à temps, dans le budget et avec la qualité attendue : le **triangle coût-délai-qualité**.
+1. Cadrer le projet (objectif, livrables, budget, échéance).
+2. Lister les tâches.
+3. Estimer leur durée.
+4. Fixer les **antériorités** (ce qui doit être fini avant).
+5. **Ordonnancer** dans le temps (diagramme de Gantt).
+6. Suivre, contrôler, faire le bilan.
+| Notion | Définition |
+| Gantt | Barres de tâches placées sur un calendrier |
+| Chemin critique | Tâches sans marge : tout retard décale la fin |
+| Marge | Retard possible sans décaler la fin du projet |
+| Jalon | Étape clé de validation |
+| Rétroplanning | Planning construit à rebours depuis l'échéance |
+| BAT | Bon à tirer : validation avant impression |
+> TD Tarte aux pommes : on épluche les pommes pendant que la pâte repose (tâches parallèles), mais on n'enfourne pas avant d'avoir garni (antériorité).
+! Ne mets pas toutes les tâches à la suite, et n'oublie pas les temps de validation client et le BAT.
+## Les domaines de la communication
+| Domaine | Objectif | Exemple |
+| Commerciale | Faire vendre | Pub pour une collection |
+| Institutionnelle | Image et valeurs de l'organisation | Campagne RSE d'un groupe |
+| Interne | Informer, fédérer les salariés | Intranet, séminaire |
+| Publique | Intérêt général | Sécurité routière |
+| Associative | Sensibiliser, collecter des dons | Restos du Cœur |
+| Politique | Convaincre des électeurs | Campagne électorale |
+- **Les 6 grands médias** : TV, radio, presse, affichage, cinéma, internet.
+- **Hors-médias** : relations presse, événementiel, promotion des ventes, marketing direct, PLV, salons, sponsoring, mécénat.
+| Objectif | Verbe | Exemple |
+| Cognitif | Faire connaître | Faire connaître le magasin aux 18-30 ans |
+| Affectif | Faire aimer | Associer le magasin à un univers urbain |
+| Conatif | Faire agir | Augmenter la fréquentation |
+#### Les cibles
+- **Cœur de cible** : la cible prioritaire.
+- **Cible principale** : les personnes visées.
+- **Cible secondaire** : relais, prescripteurs, presse.
+! Sponsoring = retour commercial attendu ; mécénat = soutien désintéressé.
+## La méthodologie (cas Blackstore)
+1. Analyser la marque
+2. Faire le PESTEL
+3. Faire le tableau des concurrents
+4. Analyser la communication des concurrents
+5. Faire le SWOT
+6. Rédiger le diagnostic
+7. Rédiger la problématique
+#### Le PESTEL
+Macro-environnement : facteurs externes, classés en opportunités ou menaces.
+| Facteur | Blackstore | O / M |
+| Politique | Soutien au commerce local | Opportunité |
+| Économique | Inflation, clients attentifs aux prix | Menace |
+| Socioculturel | Le streetwear exprime l'identité, poids des réseaux | Opportunité |
+| Technologique | E-commerce, omnicanal | Opportunité |
+| Écologique | Mode responsable | Opportunité |
+| Légal | Règles textiles et importations | Menace |
+À l'examen : une **synthèse rédigée de quelques lignes**, pas une liste.
+#### La concurrence
+- **Directe** : même offre, même cible (Courir, Snipes).
+- **Indirecte** : autre offre, même besoin (Zara, H&M, Zalando).
+Pour chaque concurrent : positionnement, identité de marque, supports de com.
+#### Le SWOT
+| | Positif | Négatif |
+| Interne | Forces : grandes marques, emplacement, mur de chaussures, conseillers | Faiblesses : faible notoriété locale, prix élevés selon les marques |
+| Externe | Opportunités : tendance lifestyle, cible sur les réseaux, omnicanal | Menaces : inflation, fast-fashion, e-commerce |
+#### Diagnostic et problématique
+Le **diagnostic** est un paragraphe rédigé : atouts → problème central → leviers.
+La **problématique** est une question ouverte, souvent « Comment… ? », sans la solution.
+> « Comment développer la notoriété du Blackstore de La Roche-sur-Yon auprès des 18-30 ans pour en faire la référence lifestyle du territoire ? »
+! L'inflation est une MENACE (externe), pas une faiblesse. Une problématique ne dit jamais « grâce à TikTok ».`,
+cult:`## Informer n'est pas communiquer
+Informer, c'est transmettre dans un seul sens. Communiquer, c'est créer une **relation** : le récepteur interprète et réagit.
+| | Informer | Communiquer |
+| Sens | Unilatéral | Échange |
+| Récepteur | Passif | Actif |
+| Feed-back | Absent | Essentiel |
+#### La situation d'énonciation
+Qui parle, à qui, où, quand, pourquoi, sur quel ton ?
+> Communiqué du LAPS : la salle de spectacle (qui) s'adresse aux journalistes (à qui), à Nantes, avant l'événement, pour informer et donner envie.
+#### Le schéma de la communication
+1. L'**émetteur** code un **message**.
+2. Il passe par un **canal**.
+3. Le **récepteur** le décode.
+4. Il réagit : le **feed-back**.
+Le **bruit** perturbe la transmission (technique, sens d'un mot, culture). Le **code** doit être partagé.
+#### Profil LinkedIn
+- **Bandeau** créatif, cohérent avec ton projet pro.
+- **À propos** à la 1re personne : qui tu es, ce que tu sais faire, ce que tu cherches.
+## Les théories de la communication
+Des modèles **linéaires** (on transmet) aux modèles **circulaires** (on échange).
+| Théorie | Auteur, date | Idée clé | Limite |
+| 5 questions | Lasswell, 1948 | Qui dit quoi, par quel canal, à qui, avec quel effet ? | Récepteur passif |
+| Mathématique | Shannon et Weaver, 1949 | Émetteur, codage, canal + bruit, décodage, récepteur | Ignore le sens |
+| Cybernétique | Wiener, 1948 | Le feed-back | Reste mécanique |
+| Palo Alto | Années 1950-60 | Com = relation ; on ne peut pas ne pas communiquer ; le non-verbal compte | Peu mesurable |
+Les modèles linéaires décrivent l'**information**, les circulaires la **communication**.
+#### La perception
+La façon dont on **sélectionne, organise et interprète** ce qu'on reçoit. Elle est **subjective** et dépend de la culture, de l'âge, des émotions.
+- **Attention sélective** : on ne retient qu'une partie des messages.
+- Les illusions d'optique montrent que le cerveau reconstruit ce qu'il voit.
+! N'inverse pas les auteurs ni les dates, et n'oublie pas le feed-back.
+## Le rôle des médias
+#### Le travail journalistique
+1. Rechercher l'information.
+2. La **vérifier** en croisant les sources.
+3. La hiérarchiser et choisir un **angle**.
+4. Rédiger, publier.
+- Les **5W** : qui, quoi, où, quand, pourquoi (+ comment).
+- La **pyramide inversée** : l'essentiel d'abord.
+- Le **chapeau** : résumé en gras sous le titre.
+#### L'objectivité journalistique
+Elle est impossible à 100 % (choix du sujet, des mots, des sources). On attend l'**honnêteté** : séparer faits et opinions, citer ses sources, donner la parole à chacun.
+#### « À qui appartiennent les médias ? »
+Beaucoup de médias appartiennent à quelques grands groupes : c'est la **concentration**. Risques : conflits d'intérêts, autocensure, perte de **pluralisme**. L'**instrumentalisation**, c'est utiliser un média pour servir des intérêts.
+#### Médias et qualité de l'information
+| Phénomène | Définition |
+| Fake news / infox | Fausse info diffusée pour tromper |
+| Bulle de filtre | Les algorithmes montrent ce qui confirme nos opinions |
+| Clickbait | Titre racoleur pour faire cliquer |
+| Deepfake | Image ou vidéo truquée par IA |
+Vérifier : source, date, auteur, reprise par d'autres médias, origine de l'image.
+## Les écrits professionnels
+#### Le brief (méthode Cornell)
+Notes à droite, mots-clés à gauche, résumé en bas. On relève : client, besoin, cible, message, supports, budget, délais, contraintes.
+#### Le flyer
+Accroche, visuel fort, infos pratiques (quoi, où, quand, prix), appel à l'action, logo. Peu de texte, hiérarchie claire.
+#### Le communiqué de presse (LAPS)
+1. Logo + « Communiqué de presse ».
+2. Lieu et date.
+3. Titre informatif.
+4. Chapeau avec les 5W.
+5. Corps en pyramide inversée, 3e personne, ton neutre.
+6. Citation d'un responsable.
+7. Infos pratiques.
+8. Contact presse.
+! Pas de ton publicitaire, une page maximum, et jamais sans contact presse.
+#### L'interview
+Préparer des questions ouvertes, écouter, relancer, reformuler, retranscrire fidèlement.
+## Publicité et analyse visuelle
+| | Persuasive | Projective |
+| Principe | Convaincre par des arguments rationnels | Faire s'identifier à un style de vie |
+| Contenu | Preuves, chiffres, démonstration | Émotions, valeurs, mise en scène |
+| Exemple | Lessive « lave plus blanc » | Pub lifestyle Nike ou Blackstore |
+#### Méthode d'analyse (cas « Domestic violence »)
+1. **Identifier** : annonceur, support, cible, objectif.
+2. **Décrire (dénotation)** : personnages, cadrage, angle, couleurs, composition, texte.
+3. **Interpréter (connotation)** : symboles, émotions, ce que l'image suggère.
+4. **Conclure** sur l'efficacité.
+| Outil | Effet |
+| Gros plan | Émotion, intimité |
+| Plan large | Contexte |
+| Plongée | Écrase, fragilise |
+| Contre-plongée | Puissance, menace |
+| Couleurs | Rouge = danger ; noir et blanc = gravité |
+! Chaque interprétation part d'un détail précis de l'image.
+## Les cultures
+- **La culture** : savoirs, valeurs, pratiques et codes partagés par un groupe.
+- Culture **savante** (opéra), **populaire** (fêtes locales), **de masse** (séries, tubes).
+- **L'édito culturel** : texte d'opinion signé sur l'actualité culturelle.
+| Notion | Nature | Exemple |
+| Stéréotype | Image simplifiée et figée (croyance) | « Les Bretons sont têtus » |
+| Préjugé | Jugement avant de connaître | « Il ne sera pas compétent » |
+| Discrimination | Acte puni par la loi | Refuser un emploi selon l'origine |
+! Stéréotype (je crois) → préjugé (je juge) → discrimination (j'agis).`,
+sol:`## La veille créative et technologique
+La veille est une **surveillance organisée et continue** de l'environnement pour repérer ce qui est utile à la création.
+| Type | Ce qu'on surveille |
+| Créative | Campagnes, couleurs, typos, formats, tendances |
+| Technologique | Outils, supports, réseaux, IA |
+| Concurrentielle | Com et offres des concurrents |
+| Juridique | Règles de la com (droit à l'image, droit d'auteur) |
+1. Définir le besoin (sujet, objectif, mots-clés).
+2. Choisir des sources fiables.
+3. Collecter (alertes, abonnements, captures).
+4. Trier et analyser.
+5. Diffuser : note de veille, moodboard, oral « Veille Express ».
+- **Veille passive (push)** : l'info arrive toute seule (alertes, abonnements).
+- **Veille active (pull)** : on va la chercher.
+> Cas ESSENTIEL – Savonnerie du Midi : packagings épurés, couleurs naturelles, messages éco-responsables, storytelling sur le savoir-faire.
+#### Le dossier Nuancier
+| Couleur | Connotations |
+| Rouge | Passion, urgence, promo |
+| Bleu | Confiance, sérieux, propreté |
+| Vert | Nature, écologie |
+| Jaune | Joie, attention |
+| Noir | Luxe, élégance |
+| Blanc | Pureté, simplicité |
+Le sens d'une couleur dépend de la culture et du secteur.
+## Exploiter la veille créative
+On passe des observations à une ambiance, puis à une idée et à un cadre de message.
+| | Tendance | Invariant |
+| Définition | Orientation nouvelle et temporaire | Code qui revient toujours dans un secteur |
+| Rôle | Se différencier | Être reconnu |
+| Exemple | Typos XXL, vidéo verticale | Bleu et blanc pour l'hygiène, vert pour le bio |
+#### Le moodboard
+Planche d'inspiration (images, couleurs, typos, textures) qui fixe l'ambiance et la fait valider au client. Il doit être **cohérent** et justifié.
+#### Les axes créatifs
+L'idée directrice qui exprime le message : démonstration, témoignage, humour, émotion, peur / choc, storytelling, valeurs, prestige.
+#### La copy strategy
+| Élément | Question |
+| Promesse | Qu'est-ce qu'on promet ? |
+| Preuve | Pourquoi nous croire ? |
+| Bénéfice | Qu'est-ce que la cible y gagne ? |
+| Ton | Comment on parle ? |
+| Contraintes | Charte, mentions, budget |
+> Blackstore : promesse « les grandes marques lifestyle à deux pas de chez toi », preuve Nike, Adidas et le mur de chaussures, ton urbain et complice.
+! Tendance ≠ invariant. Une promesse sans preuve n'est pas crédible.
+## Les messages digitaux
+- **Écrire pour le web** : phrases courtes, l'essentiel d'abord, titres et intertitres, listes, liens.
+- **Lecture à l'écran** : on balaye la page, donc on hiérarchise et on aère.
+- **Appel à l'action** visible : « Réservez », « Découvrez ».
+- **Adapter au support** :
+| Support | Usage |
+| Site | Informer en détail |
+| Instagram | Visuel, émotion |
+| TikTok | Vidéo courte, rythme |
+| LinkedIn | Image pro |
+| Newsletter | Objet accrocheur, fidéliser |
+> « Rivage du monde » / « Un jour, une escale » (Musée viking) : accrocher, faire rêver par le storytelling, informer (programme, prix), faire agir (bouton réserver).
+! Ne copie pas le même texte sur tous les réseaux.
+## L'atelier de professionnalisation
+#### Logo, moodboard, esquisse
+- Un bon logo est simple, lisible, mémorisable, déclinable, cohérent avec les valeurs.
+- Démarche : brief → moodboard → esquisses → choix → version finale.
+- Argumenter : justifier couleur, forme et typo par la cible et l'image voulue.
+#### Projet signalétique CDI
+Orienter et informer : lisible de loin, cohérent (mêmes couleurs et pictos), placé aux points de passage.
+#### Réussir l'oral de projet
+1. Rappeler le contexte et la demande.
+2. Présenter la démarche.
+3. Montrer la réalisation.
+4. Justifier chaque choix.
+5. Prendre du recul.`,
+cejm:`## Méthode
+Chaque réponse suit : **notion du cours → application au cas → conclusion**.
+#### Le raisonnement juridique
+1. **Faits** qualifiés juridiquement.
+2. **Problème juridique** : question générale, sans noms.
+3. **Règle de droit** applicable.
+4. **Application** aux faits.
+5. **Solution** claire.
+! Jamais de nom propre dans le problème juridique.
+## Le marché
+Le marché est la rencontre d'une **offre** et d'une **demande**, qui fixe un **prix** et une quantité.
+- Quand le prix monte, l'offre augmente et la demande baisse.
+- **Prix d'équilibre** : offre = demande.
+- Pénurie → le prix monte ; surproduction → le prix baisse.
+| Structure | Offreurs | Exemple |
+| Concurrence pure et parfaite | Très nombreux, produit identique | Modèle théorique |
+| Concurrence monopolistique | Nombreux, produits différenciés | Prêt-à-porter |
+| Oligopole | Quelques-uns | Téléphonie mobile |
+| Monopole | Un seul | Distribution d'électricité |
+#### Les défaillances du marché
+Externalités (pollution), biens publics, asymétrie d'information, ententes. Elles justifient l'**intervention de l'État**.
+## Le contrat
+Un **accord de volontés** qui crée des obligations. Il sécurise l'entreprise en fixant par écrit les droits de chacun.
+- **Liberté contractuelle**, **force obligatoire**, **bonne foi**.
+| Condition de validité | Contenu |
+| Consentement | Libre et éclairé, sans vice |
+| Capacité | Être capable de contracter |
+| Contenu licite et certain | Prestations possibles et légales |
+
+| Vice | Définition |
+| Erreur | On se trompe sur un élément essentiel |
+| Dol | Tromperie volontaire |
+| Violence | Contrainte physique ou morale |
+- Contrat non valable → **nullité** (relative ou absolue), avec effet rétroactif.
+- Contrat mal exécuté → exception d'inexécution, exécution forcée, réduction du prix, résolution, dommages et intérêts.
+#### Clauses utiles
+Clause pénale, réserve de propriété, confidentialité, non-concurrence.
+! Nullité = contrat mal formé ; résolution = contrat bien formé mais mal exécuté.
+## L'environnement de l'entreprise
+| | Macro-environnement | Micro-environnement |
+| Définition | Facteurs généraux (PESTEL) | Acteurs proches |
+| Maîtrise | Aucune | Partielle |
+| Exemples | Inflation, lois, technologies | Clients, fournisseurs, concurrents |
+- **Parties prenantes internes** : salariés, dirigeants, actionnaires.
+- **Parties prenantes externes** : clients, fournisseurs, banques, État, associations.
+- Leurs attentes peuvent être **contradictoires**.
+- L'entreprise peut **s'adapter** à son environnement ou essayer de l'**influencer**.
+## Les finalités des politiques économiques
+| Notion | Définition |
+| Facteurs de production | Travail et capital |
+| Combinaison productive | Façon d'associer travail et capital |
+| Productivité | Production par unité de facteur (production / heures travaillées) |
+| Progrès technique | Nouvelles techniques qui améliorent la production |
+| Innovation (Schumpeter) | Nouveau produit, procédé, organisation ou marché ; destruction créatrice |
+| PIB | Richesse produite sur un territoire en un an |
+| IDH | Revenu, espérance de vie, éducation (entre 0 et 1) |
+> 1 000 affiches en 10 heures = productivité de 100 affiches par heure.
+- **Croissance** (quantitative, PIB) ≠ **développement** (qualitatif, IDH).
+- Limites du PIB : il ignore le bénévolat, les inégalités, la pollution.
+- Finalités : croissance, emploi, stabilité des prix, équilibre extérieur.
+! Production ≠ productivité. Croissance ≠ développement.`,
+ang:`## Unit 1 – Work
+| English | Français |
+| a job / a position | un poste |
+| a colleague | un collègue |
+| a manager | un responsable |
+| a deadline | une date limite |
+| a staff meeting | une réunion d'équipe |
+| the agenda | l'ordre du jour |
+| the minutes | le compte rendu |
+| skills / soft skills | compétences / savoir-être |
+| to hire / to fire / to resign | embaucher / licencier / démissionner |
+| a permanent / fixed-term contract | un CDI / un CDD |
+#### Staff meeting
+- Opening : *Let's get started. The purpose of this meeting is to…*
+- Giving the floor : *What do you think, Sarah?*
+- Interrupting : *Sorry to interrupt, but…*
+- Summing up : *To sum up… / So we've agreed that…*
+- Closing : *Let's wrap up. Thank you all for coming.*
+## Unit 2 – New technologies and work
+| English | Français |
+| remote work / working from home | télétravail |
+| a remote team | une équipe à distance |
+| a video call | une visio |
+| online footprint | empreinte numérique |
+| work-life balance | équilibre vie pro / perso |
+| to commute | faire le trajet domicile-travail |
+| isolation | isolement |
+| the right to disconnect | le droit à la déconnexion |
+#### Online footprint
+Recruiters check you online. *Think before you post*, set profiles to *private*, keep a professional LinkedIn.
+#### Managing a remote team
+Set clear goals, hold regular check-ins, use common tools, trust your team, fight isolation.
+## Opinion, contrast, preference
+- **Opinion** : *I think… / In my opinion… / As far as I'm concerned… / I'm convinced that…*
+- **Agreeing** : *I totally agree. / That's a good point, but… / I'm afraid I disagree.*
+- **Contrast** : *but, however, whereas, while, although, on the one hand… on the other hand, unlike*
+- **Preference** : *I prefer X to Y / I'd rather work from home than commute*
+| Remote work | Office |
+| No commuting | Team spirit |
+| Work-life balance | Less isolation |
+| Flexibility | Easier management |
+> In my opinion, a hybrid model is the best solution. On the one hand, working from home saves time; on the other hand, the office keeps a strong team spirit.
+! I agree (pas « I am agree ») · information (jamais de -s) · actually = en fait · I'd rather + verbe sans to.`,
+esp:`## S.I – Introducción
+| Español | Français |
+| Me llamo… | Je m'appelle… |
+| Tengo … años | J'ai … ans |
+| Vivo en Nantes | J'habite à Nantes |
+| Estudio un BTS de Comunicación | J'étudie en BTS Com |
+| Me gusta / Me encanta… | J'aime / J'adore… |
+| Me interesa… | … m'intéresse |
+| En el futuro, me gustaría… | Plus tard, j'aimerais… |
+#### Rúbrica « ¿Cómo se dice? »
+- *¿Cómo se dice … en español?*
+- *No entiendo. / ¿Puede repetir, por favor?*
+- *¿Puede hablar más despacio?*
+- *¿Qué significa …?*
+- Gagner du temps : *Pues… / Bueno… / A ver…*
+- Contourner un mot : *Es una cosa que sirve para… / Es como…*
+## S.II – ¡Rumbo al mercado laboral!
+| Español | Français |
+| el mercado laboral | le marché du travail |
+| buscar trabajo | chercher du travail |
+| una oferta de empleo | une offre d'emploi |
+| las prácticas / el becario | le stage / le stagiaire |
+| el paro | le chômage |
+| el jefe / el compañero | le chef / le collègue |
+| el sueldo | le salaire |
+| contrato indefinido / temporal | CDI / CDD |
+| contratar / despedir / dimitir | embaucher / licencier / démissionner |
+| el teletrabajo | le télétravail |
+#### Qualités
+*Soy responsable, puntual, organizado/a, creativo/a, trabajador/a.* · *Tengo espíritu de equipo.*
+#### La entrevista
+- *¿Puede presentarse?* → *Me llamo…, estudio…*
+- *¿Por qué quiere trabajar con nosotros?* → *Porque…*
+- *¿Cuáles son sus puntos fuertes?* → *Soy creativo y organizado…*
+En entretien on emploie **usted**.
+## Opinión y gramática
+- *Creo que* + indicatif ; *No creo que* + subjonctif.
+- *En mi opinión / Para mí / Estoy de acuerdo / Tienes razón*
+- Connecteurs : *además, porque, por eso, así que, aunque, sin embargo*
+| Ser | Estar |
+| Identité, origine, profession | Lieu, état passager |
+| Soy estudiante | Estoy en Nantes |
+- *Me gusta* + singulier ; *me gustan* + pluriel.
+- *Tener que* + infinitif = devoir ; *voy a* + infinitif = futur proche.
+! Me gusta (pas « yo gusto ») · estoy en Nantes · el problema · éxito = succès.`
+};
+const S={
+strat:{n:"Stratégie de com",u:"https://claude.ai/artifact/9KdLvcUMr8CY84NJbKsdD9",quiz:[
+["La marque et les acteurs",[
+["La notoriété « top of mind », c'est :",["La marque citée en premier spontanément","La marque reconnue dans une liste","La marque la mieux perçue","La marque la plus ancienne"],0,"Top of mind = la première marque citée sans aide."],
+["Ce que le public PENSE de la marque, c'est :",["L'identité","L'image","La notoriété","Le positionnement"],1,"L'image est perçue ; l'identité est émise par la marque."],
+["L'audio-branding regroupe :",["Les spots radio uniquement","Le logo sonore, le jingle, la musique en magasin","Les podcasts de marque","Les avis clients audio"],1,"C'est l'identité sonore : être reconnu sans être vu."],
+["Qui VEND l'espace publicitaire d'un média ?",["L'agence média","L'annonceur","La régie","Le prestataire technique"],2,"La régie vend l'espace, l'agence l'achète."],
+["La radio est un ___, NRJ est un ___.",["support / média","média / support","canal / média","support / canal"],1,"Média = la famille, support = le titre précis."],
+["Qui analyse la demande, recommande une stratégie et crée les messages ?",["L'agence de communication","La régie","L'imprimeur","Le média"],0,"Elle répond au brief par une recommandation."],
+["Le document que l'annonceur remet à l'agence s'appelle :",["La recommandation","Le contre-brief","Le brief","La copy strategy"],2,"Brief = demande ; recommandation = réponse de l'agence."]]],
+["Gestion de projet et domaines",[
+["Le chemin critique est :",["La tâche la plus chère","La suite de tâches sans marge","La première tâche du projet","La validation du client"],1,"Tout retard sur le chemin critique retarde le projet."],
+["Un rétroplanning se construit :",["À partir de la date de début","À partir de la date finale, à rebours","Au hasard","Après le projet"],1,"On remonte depuis la date d'échéance."],
+["Le BAT, c'est :",["Le budget total","Le bon à tirer avant impression","Le brief à transmettre","Le bilan d'action"],1,"Validation finale avant impression."],
+["« Faire aimer » correspond à l'objectif :",["Cognitif","Affectif","Conatif","Institutionnel"],1,"Cognitif = connaître, affectif = aimer, conatif = agir."],
+["Le mécénat se distingue du sponsoring car :",["Il est plus cher","Il est désintéressé, sans contrepartie commerciale","Il passe par la TV","Il est interdit"],1,"Le sponsoring attend un retour en visibilité."],
+["Une campagne RSE d'un groupe relève de la com :",["Commerciale","Interne","Institutionnelle","Financière"],2,"Elle construit l'image de l'organisation."]]],
+["Méthodologie (cas Blackstore)",[
+["L'inflation, dans un SWOT, est :",["Une faiblesse","Une menace","Une force","Une opportunité"],1,"Elle est externe, donc menace (et non faiblesse)."],
+["Forces et faiblesses sont des facteurs :",["Externes","Internes","Légaux","Concurrentiels"],1,"Internes = maîtrisés par la marque."],
+["Le PESTEL analyse :",["La concurrence directe","Le macro-environnement","Les forces de la marque","Le budget"],1,"Politique, Économique, Socioculturel, Technologique, Écologique, Légal."],
+["Une bonne problématique :",["Se répond par oui ou non","Contient la solution","Est une question ouverte qui pose l'enjeu","Liste les supports"],2,"Souvent « Comment… ? », sans donner la solution."],
+["Zara pour Blackstore est un concurrent :",["Direct","Indirect","Fournisseur","Partenaire"],1,"Autre offre (fast-fashion) répondant au même besoin."],
+["Le diagnostic de communication est :",["Un tableau","Un paragraphe rédigé qui dégage le problème central","La liste des concurrents","Le budget"],1,"Il tire la conclusion du SWOT."]]]],
+flash:[["Notoriété","Degré de connaissance de la marque (spontanée, assistée, top of mind)."],["Image","Ce que le public pense de la marque (perçue)."],["Identité de marque","Ce que la marque émet : nom, logo, couleurs, valeurs, sons."],["Positionnement","Place voulue dans l'esprit de la cible face aux concurrents."],["Régie","Vend l'espace publicitaire d'un média."],["Chemin critique","Suite de tâches sans marge qui fixe la durée du projet."],["SWOT","Forces/faiblesses (internes), opportunités/menaces (externes)."],["PESTEL","Politique, Économique, Socioculturel, Technologique, Écologique, Légal."],["Diagnostic","Synthèse rédigée du SWOT qui dégage le problème central."],["Objectifs","Cognitif (connaître), affectif (aimer), conatif (agir)."]]},
+cult:{n:"Culture de la com",u:"https://claude.ai/artifact/6UZgHbeUjw8CSQvmoQdQDt",quiz:[
+["Théories et énonciation",[
+["Qui a introduit le feed-back (rétroaction) ?",["Lasswell","Wiener","Shannon","Jakobson"],1,"Wiener, cybernétique, 1948."],
+["« On ne peut pas ne pas communiquer » vient de :",["L'école de Palo Alto","Lasswell","Shannon et Weaver","Schumpeter"],0,"Axiome de Watzlawick (Palo Alto)."],
+["Le modèle des 5 questions (qui dit quoi…) est de :",["Jakobson, 1960","Lasswell, 1948","Wiener, 1948","Bateson, 1950"],1,"Lasswell, 1948 : modèle linéaire."],
+["Le « bruit » dans le schéma de Shannon, c'est :",["Le message","Tout ce qui perturbe la transmission","Le feed-back","Le récepteur"],1,"Technique, sémantique, culturel…"],
+["« Réservez vite ! » relève de la fonction :",["Référentielle","Phatique","Conative","Poétique"],2,"Centrée sur le récepteur, pour le faire agir."],
+["Les modèles linéaires décrivent plutôt :",["La communication","L'information","La relation","La perception"],1,"Pas de feed-back : on informe, on ne communique pas."]]],
+["Médias et écrits pros",[
+["La pyramide inversée consiste à :",["Garder la chute pour la fin","Mettre l'essentiel en premier","Écrire en 3 colonnes","Commencer par la citation"],1,"Le lecteur a l'essentiel même s'il s'arrête tôt."],
+["Le chapeau d'un article est :",["Le titre","Le résumé en gras sous le titre","La signature","La photo"],1,"Il donne les 5W."],
+["Un éditorial est un genre :",["D'information","D'opinion","Publicitaire","Juridique"],1,"Opinion signée qui engage le journal."],
+["Le pluralisme des médias, c'est :",["Avoir beaucoup de chaînes TV","La diversité des points de vue et des médias","La concentration","L'objectivité totale"],1,"Menacé par la concentration."],
+["Indispensable dans un communiqué de presse :",["Un ton publicitaire","Le contact presse","Un jeu-concours","5 pages"],1,"Plus lieu, date, chapeau, infos pratiques."],
+["La méthode Cornell sert à :",["Faire un flyer","Prendre des notes en 3 zones","Mesurer la notoriété","Faire un PERT"],1,"Notes, mots-clés, résumé."]]],
+["Publicité, image, cultures",[
+["La pub projective vend surtout :",["Des preuves chiffrées","Un univers, un style de vie","Une promo","Une démonstration"],1,"On s'identifie à un groupe."],
+["La dénotation, c'est :",["Ce que l'image suggère","Ce qu'on voit objectivement","Le slogan","La cible"],1,"La connotation = ce que l'image suggère."],
+["Une plongée a pour effet de :",["Valoriser le sujet","Écraser, fragiliser le sujet","Créer de l'humour","Rien"],1,"La contre-plongée valorise, donne de la puissance."],
+["Un stéréotype est :",["Un acte interdit","Une image simplifiée et figée d'un groupe","Un jugement juridique","Une publicité"],1,"Préjugé = jugement ; discrimination = acte."],
+["La discrimination est :",["Une croyance","Une attitude","Un acte puni par la loi","Une culture"],2,"Stéréotype → préjugé → discrimination."],
+["Les séries Netflix relèvent de la culture :",["Savante","De masse","Populaire traditionnelle","D'entreprise"],1,"Produite industriellement pour un large public."]]]],
+flash:[["Lasswell (1948)","Qui dit quoi, par quel canal, à qui, avec quel effet ?"],["Shannon & Weaver (1949)","Modèle math : codage, canal, bruit, décodage."],["Wiener (1948)","Cybernétique : introduit le feed-back."],["Palo Alto","Com = relation, système ; on ne peut pas ne pas communiquer."],["Jakobson (1960)","6 fonctions : expressive, conative, référentielle, phatique, métalinguistique, poétique."],["Situation d'énonciation","Qui parle, à qui, où, quand, pourquoi."],["Pyramide inversée","L'essentiel de l'info en premier."],["Charte de Munich (1971)","Devoirs du journaliste : vérité, vérifier, protéger ses sources."],["Dénotation / connotation","Ce qu'on voit / ce que l'image suggère."],["Stéréotype / préjugé","Image figée (croyance) / jugement avant de connaître."]]},
+sol:{n:"Solutions de com",u:"https://claude.ai/artifact/E8t2EfVXs1T5VSQAzoumpk",quiz:[
+["La veille",[
+["La veille est :",["Une recherche ponctuelle","Une surveillance organisée et continue","Un sondage","Une campagne"],1,"Organisée, continue, ciblée."],
+["Recevoir des alertes automatiquement, c'est la veille :",["Pull","Push","Juridique","Active"],1,"Push = passive ; pull = on va chercher."],
+["Surveiller les nouveaux formats et outils, c'est la veille :",["Créative","Technologique","Juridique","Financière"],1,"Outils, supports, IA…"],
+["Pour l'impression, on utilise les couleurs :",["RVB","CMJN","HEX","HTML"],1,"RVB/HEX pour l'écran."],
+["Le vert évoque surtout :",["Le luxe","La nature, l'écologie","Le danger","La promo"],1,"Le noir évoque le luxe, le rouge l'urgence."],
+["Première étape de la démarche de veille :",["Diffuser","Définir le besoin","Collecter","Trier"],1,"Sujet, objectif, mots-clés."]]],
+["Exploitation créative",[
+["Un invariant est :",["Une mode passagère","Un code durable d'un secteur","Un logo","Un slogan"],1,"Ex. : bleu et blanc pour l'hygiène."],
+["Une tendance permet surtout de :",["Être reconnu","Se différencier, être actuel","Respecter la loi","Baisser les prix"],1,"L'invariant permet d'être reconnu."],
+["Le moodboard est :",["Un planning","Une planche d'ambiance visuelle","Un brief","Un tableau SWOT"],1,"Images, couleurs, typos, textures."],
+["Dans la copy strategy, ce qui rend la promesse crédible :",["Le ton","La preuve","La cible","Le budget"],1,"Promesse sans preuve = pas crédible."],
+["L'axe créatif est :",["La cible","L'idée directrice du message","Le média","Le prix"],1,"Humour, émotion, démonstration…"],
+["Le ton dans la copy strategy décrit :",["Le volume sonore","La manière de parler","Le budget","Le support"],1,"Humoristique, sérieux, complice…"]]],
+["Digital et atelier",[
+["À l'écran, on lit plutôt en :",["Z","F","Ligne droite","Spirale"],1,"Lecture en F sur le web ; en Z sur une affiche."],
+["SEO signifie :",["Référencement payant","Référencement naturel","Réseau social","Taux de clic"],1,"SEA = payant."],
+["Un CTA, c'est :",["Un logo","Un appel à l'action","Un tableau","Un contrat"],1,"« Réserver », « Découvrir »…"],
+["Taux de conversion :",["Visiteurs qui font l'action voulue","Nombre d'abonnés","Clics / affichages","Temps passé"],0,"Clics/affichages = CTR."],
+["Un logo « déclinable » :",["Change de nom","Fonctionne en petit, en noir et blanc","Est animé","Est cher"],1,"Il s'adapte à tous les supports."],
+["La signalétique sert à :",["Vendre","S'orienter et s'informer","Recruter","Fidéliser"],1,"Lisible, cohérente, aux points de décision."]]]],
+flash:[["Veille push / pull","Info reçue automatiquement / recherchée activement."],["Tendance","Orientation nouvelle et temporaire."],["Invariant","Code durable d'un secteur."],["Moodboard","Planche d'ambiance visuelle."],["Copy strategy","Promesse, preuve, bénéfice, ton, contraintes."],["Axe créatif","Idée directrice qui exprime le message."],["CMJN / RVB","Impression / écran."],["SEO / SEA","Référencement naturel / payant."],["CTA","Appel à l'action visible."],["Responsive","Site qui s'adapte à tous les écrans."]]},
+cejm:{n:"CEJM",u:"https://claude.ai/artifact/W1LL4Zps1fVLavmRPxJ1v5",quiz:[
+["Marché et environnement",[
+["Quand la demande dépasse l'offre, le prix :",["Baisse","Monte","Ne bouge pas","Disparaît"],1,"Pénurie → hausse du prix."],
+["Quelques grandes entreprises dominent : c'est un",["Monopole","Oligopole","Monopsone","Marché parfait"],1,"Ex. : téléphonie mobile."],
+["La pollution d'une usine est :",["Une externalité négative","Un bien public","Un monopole","Une asymétrie"],0,"Elle nuit à des tiers sans compensation."],
+["Les 5 forces de Porter analysent :",["Le macro-environnement","L'intensité concurrentielle","Les salariés","Le PIB"],1,"Micro-environnement concurrentiel."],
+["Les actionnaires sont des parties prenantes :",["Externes","Internes","Concurrentes","Publiques"],1,"Comme salariés et dirigeants."],
+["La loi PACTE (2019) a créé :",["La TVA","La raison d'être et la société à mission","Le Code civil","L'IDH"],1,"Lien avec la RSE."]]],
+["Le contrat",[
+["Conditions de validité (art. 1128) :",["Prix, date, lieu","Consentement, capacité, contenu licite et certain","Écrit, signature, témoin","Offre, publicité, facture"],1,"Article 1128 du Code civil."],
+["Le dol est :",["Une erreur involontaire","Une tromperie volontaire","Une menace","Un retard"],1,"Vice du consentement."],
+["Un contrat mal formé est sanctionné par :",["La résolution","La nullité","Une clause pénale","La force majeure"],1,"Résolution = contrat valable mal exécuté."],
+["La force obligatoire du contrat est à l'article :",["1101","1103","1217","1128"],1,"Le contrat tient lieu de loi aux parties."],
+["Somme fixée à l'avance en cas d'inexécution :",["Clause pénale","Clause de confidentialité","Réserve de propriété","Non-concurrence"],0,"Ex. : pénalités de retard."],
+["Dans le problème juridique, on met :",["Les noms des parties","Une question générale sans noms","L'article","La solution"],1,"Jamais de noms propres."]]],
+["Politiques économiques",[
+["La productivité du travail =",["Production × salariés","Production / quantité de travail","Salaires / production","PIB / IDH"],1,"Production par heure ou par travailleur."],
+["La destruction créatrice est de :",["Keynes","Schumpeter","Porter","Kaldor"],1,"Les innovations remplacent l'ancien."],
+["L'IDH mesure :",["La croissance","Le développement (revenu, santé, éducation)","L'inflation","Le chômage"],1,"Entre 0 et 1."],
+["Le carré magique est de :",["Kaldor","Schumpeter","Lasswell","Porter"],0,"Croissance, emploi, prix, équilibre extérieur."],
+["La politique monétaire est menée par :",["Le gouvernement","La BCE","Les entreprises","Les syndicats"],1,"Via les taux d'intérêt."],
+["Le PIB mesure :",["Le bien-être","La richesse produite en un an sur un territoire","Les inégalités","Le développement"],1,"Somme des valeurs ajoutées."]]]],
+flash:[["Prix d'équilibre","Prix où l'offre égale la demande."],["Oligopole","Marché dominé par quelques vendeurs."],["Externalité","Effet d'une activité sur des tiers, sans compensation."],["Art. 1128","Consentement, capacité, contenu licite et certain."],["Dol","Tromperie volontaire pour obtenir le consentement."],["Nullité / résolution","Contrat mal formé / contrat mal exécuté."],["5 forces de Porter","Rivalité, entrants, substituts, clients, fournisseurs."],["Productivité","Production par unité de facteur."],["Destruction créatrice","Schumpeter : l'innovation remplace l'ancien."],["Carré magique (Kaldor)","Croissance, plein-emploi, stabilité des prix, équilibre extérieur."]]},
+ang:{n:"Anglais",u:"https://claude.ai/artifact/Mui2Uk2D3wWvd1jagHJNh7",quiz:[
+["Work",[
+["« Une date limite » :",["a deadline","a dateline","a limit day","an agenda"],0,"To meet a deadline."],
+["« Le compte rendu de réunion » :",["the agenda","the minutes","the summary chair","the report time"],1,"Agenda = ordre du jour."],
+["« Démissionner » :",["to fire","to hire","to resign","to lay off"],2,"To fire = licencier."],
+["« Un CDI » :",["a fixed-term contract","a permanent contract","a part-time job","an internship"],1,"CDD = fixed-term contract."],
+["To close a meeting :",["Let's get started","Let's wrap up","Sorry to interrupt","Any other business"],1,"Let's get started = ouvrir."],
+["Correct :",["I am agree","I agree","I'm agree with","I agreeing"],1,"Agree est un verbe."]]],
+["Tech and work",[
+["« Le télétravail » :",["remote work","far job","distance labour","home office only"],0,"Aussi working from home (WFH)."],
+["Online footprint :",["Empreinte numérique","Pointure","Navigation","Mot de passe"],0,"Traces laissées en ligne."],
+["« Faire le trajet domicile-travail » :",["to commute","to commit","to travel work","to drive job"],0,"A commute = le trajet."],
+["« Équilibre vie pro / perso » :",["work-life balance","job-home level","life-work scale","balance working"],0,""],
+["Correct :",["I'd rather to work","I'd rather work","I'd rather working","I rather work"],1,"Base verbale après I'd rather."],
+["« Actually » veut dire :",["Actuellement","En fait","Activement","Bientôt"],1,"Actuellement = currently."]]],
+["Opinion and grammar",[
+["Contrast connector :",["moreover","however","therefore","for instance"],1,"Moreover = ajout, therefore = conséquence."],
+["Correct :",["informations","an information","information","informations is"],2,"Indénombrable."],
+["« Depuis 3 ans » :",["since 3 years","for 3 years","during 3 years","from 3 years"],1,"For = durée."],
+["Comparative of good :",["gooder","more good","better","best"],2,"Good → better → the best."],
+["« Faire une erreur » :",["do a mistake","make a mistake","take a mistake","have a mistake"],1,"Collocation."],
+["Advice modal :",["must","should","might","can't"],1,"Should = conseil."]]]],
+flash:[["a deadline","une date limite"],["the minutes","le compte rendu de réunion"],["to resign","démissionner"],["a fixed-term contract","un CDD"],["remote work","le télétravail"],["to commute","faire le trajet domicile-travail"],["online footprint","empreinte numérique"],["work-life balance","équilibre vie pro / vie perso"],["however / whereas","cependant / alors que"],["I'd rather + base verb","je préférerais…"]]},
+esp:{n:"Espagnol",u:"https://claude.ai/artifact/89h71fzzvVfsfLSHSaGLun",quiz:[
+["Introducción",[
+["« J'habite à Nantes » :",["Vivo en Nantes","Estoy Nantes","Soy en Nantes","Vivo a Nantes"],0,""],
+["« Comment dit-on… ? » :",["¿Cómo se llama?","¿Cómo se dice?","¿Qué dices?","¿Dónde se dice?"],1,""],
+["« Pouvez-vous répéter ? » :",["¿Puede repetir, por favor?","¿Repite usted?","¿Puedes repetido?","¿Qué repite?"],0,""],
+["« Je suis à Nantes » (lieu) :",["Soy en Nantes","Estoy en Nantes","Tengo en Nantes","Hay en Nantes"],1,"Lieu = estar."],
+["« J'aime les réseaux sociaux » :",["Me gusta las redes","Me gustan las redes sociales","Yo gusto las redes","Gusto redes"],1,"Pluriel → gustan."],
+["« J'ai 19 ans » :",["Soy 19 años","Tengo 19 años","Estoy 19 años","Hay 19 años"],1,"Tener + años."]]],
+["Mercado laboral",[
+["« Le stage » :",["el estage","las prácticas","el trabajo fijo","el paro"],1,"Becario = stagiaire."],
+["« Le chômage » :",["el paro","la parada","el sueldo","la jornada"],0,"Estar en paro."],
+["« Un CDI » :",["un contrato temporal","un contrato indefinido","una oferta","un horario"],1,"Temporal = CDD."],
+["« Le salaire » :",["el sueldo","la sueldo","el pago fijo","el saldo"],0,"Aussi el salario."],
+["Dans un entretien, on emploie :",["tú","usted","vosotros","ellos"],1,"Registre formel."],
+["« Embaucher » :",["despedir","contratar","dimitir","buscar"],1,"Despedir = licencier."]]],
+["Gramática",[
+["« Je ne crois pas que » + :",["indicativo","subjuntivo","infinitivo","gerundio"],1,"Négation → subjonctif."],
+["« Je dois envoyer mon CV » :",["Tengo que enviar mi CV","Debo de enviar CV","Hay enviar mi CV","Tengo enviar mi CV"],0,"Tener que + infinitif."],
+["El éxito =",["La sortie","Le succès","L'excès","L'examen"],1,"La sortie = la salida."],
+["Correct :",["la problema","el problema","lo problema","las problema"],1,"Masculin en -ma."],
+["« Je vais chercher un stage » :",["Voy a buscar unas prácticas","Voy buscar prácticas","Iré a busco","Vaya buscar"],0,"Ir a + infinitif."],
+["Embarazada =",["Embarrassée","Enceinte","Fatiguée","Enrhumée"],1,"Faux ami."]]]],
+flash:[["Me llamo…","Je m'appelle…"],["¿Cómo se dice…?","Comment dit-on… ?"],["las prácticas","le stage"],["el paro","le chômage"],["el sueldo","le salaire"],["contratar / despedir","embaucher / licencier"],["un contrato indefinido","un CDI"],["Creo que / No creo que","+ indicatif / + subjonctif"],["tener que + inf.","devoir"],["el éxito","le succès (faux ami)"]]}
+};
+const X={
+strat:[
+["La notoriété spontanée, c'est :",["Citer la marque sans aide","Reconnaître la marque dans une liste","Aimer la marque","Acheter la marque"],0],
+["La notoriété assistée, c'est :",["Citer la marque en premier","Reconnaître la marque dans une liste proposée","Recommander la marque","Connaître son prix"],1],
+["Ce que le public DIT de la marque, c'est :",["L'image","La réputation","L'identité","Le positionnement"],1],
+["L'identité de marque est :",["Perçue par le public","Émise par la marque","Mesurée par sondage","Fixée par l'État"],1],
+["Le logo, les couleurs et la typo relèvent de l'identité :",["Culturelle","Physique / visuelle","Sonore","Financière"],1],
+["Les valeurs et l'histoire de la marque relèvent de l'identité :",["Physique","Culturelle","Sonore","Juridique"],1],
+["Un bon positionnement est :",["Copié sur le leader","Crédible, distinctif, attractif, durable","Changé chaque mois","Identique à la cible"],1],
+["Le positionnement de Blackstore :",["Luxe haute couture","Lifestyle multimarques accessible, streetwear et casual premium","Discount alimentaire","Sport de compétition"],1],
+["L'écart entre image voulue et image perçue est :",["Un problème de com classique","Une obligation légale","Un objectif cognitif","Une force"],0],
+["Qui choisit les médias et achète l'espace ?",["La régie","L'agence média / centrale d'achat","L'imprimeur","L'annonceur seul"],1],
+["La réponse de l'agence au brief s'appelle :",["Le contre-brief","La recommandation","Le BAT","Le rétroplanning"],1],
+["Le concepteur-rédacteur s'occupe :",["Des visuels","Des textes","Des achats d'espace","Du budget"],1],
+["Le directeur artistique s'occupe :",["Des textes","Du visuel","Des contrats","De la comptabilité"],1],
+["L'imprimeur est :",["Une régie","Un prestataire technique","Un annonceur","Une agence conseil"],1],
+["Avantage de l'agence par rapport au service interne :",["Moins cher","Expertise et regard extérieur","Plus lent","Aucun"],1],
+["Une compétition d'agences, c'est :",["Un concours de pub","Plusieurs agences répondent au même brief","Un festival","Une régie"],1],
+["Une tâche qui doit être finie avant une autre est une :",["Marge","Antériorité","Jalon","Tâche critique"],1],
+["Le diagramme de Gantt représente :",["Les tâches en barres sur un calendrier","Le budget","La cible","Le SWOT"],0],
+["Un jalon est :",["Une tâche longue","Une étape clé de validation","Un coût","Un média"],1],
+["Le triangle des contraintes :",["Cible, message, média","Coût, délai, qualité","Forces, faiblesses, menaces","Prix, produit, place"],1],
+["La marge d'une tâche, c'est :",["Son coût","Le retard possible sans décaler la fin du projet","Sa durée","Son responsable"],1],
+["La durée totale d'un projet correspond à :",["La somme de toutes les tâches","La durée du chemin critique","La tâche la plus courte","Le nombre de tâches"],1],
+["« Faire agir » correspond à l'objectif :",["Cognitif","Affectif","Conatif","Culturel"],2],
+["« Faire connaître » correspond à l'objectif :",["Cognitif","Affectif","Conatif","Social"],0],
+["Les 6 grands médias sont TV, radio, presse, affichage, cinéma et :",["Salons","Internet","Sponsoring","PLV"],1],
+["Les relations presse font partie :",["Des grands médias","Du hors-médias","Du SEA","De la régie"],1],
+["Un objectif SMART est :",["Simple, moderne, attractif","Spécifique, mesurable, atteignable, réaliste, temporel","Social, médiatique, rapide","Sans moyens"],1],
+["Les relais d'opinion (presse, prescripteurs) forment la cible :",["Cœur de cible","Principale","Secondaire","Interne"],2],
+["Le cœur de cible est :",["La cible prioritaire","Les journalistes","Les salariés","Toute la population"],0],
+["Une campagne Sécurité routière relève de la com :",["Commerciale","Publique","Financière","Interne"],1],
+["Un intranet relève de la com :",["Externe","Interne","Publique","Politique"],1],
+["La communication de crise sert à :",["Lancer un produit","Protéger l'image lors d'un problème","Recruter","Vendre plus"],1],
+["Les opportunités et menaces viennent :",["De l'analyse de la marque","Du PESTEL et de la concurrence","Du budget","Des salariés"],1],
+["« Marques reconnues (Nike, Adidas) » pour Blackstore est :",["Une force","Une faiblesse","Une menace","Une opportunité"],0],
+["« Faible notoriété locale » pour Blackstore est :",["Une force","Une faiblesse","Une opportunité","Une menace"],1],
+["« Cible très présente sur les réseaux » est :",["Une faiblesse","Une opportunité","Une menace","Une force"],1],
+["« Concurrence de la fast-fashion » est :",["Une force","Une menace","Une opportunité","Une faiblesse"],1],
+["Courir ou Snipes pour Blackstore sont des concurrents :",["Directs","Indirects","Fournisseurs","Substituts lointains"],0],
+["Dans le PESTEL, l'inflation relève du facteur :",["Politique","Économique","Légal","Technologique"],1],
+["Dans le PESTEL, la mode responsable relève du facteur :",["Écologique","Technologique","Politique","Légal"],0],
+["Le PESTEL attendu à l'examen est :",["Une liste exhaustive","Une synthèse rédigée de quelques lignes","Un graphique","Un tableau de prix"],1],
+["La problématique commence souvent par :",["Pourquoi pas","Comment…","Est-ce que","Combien"],1],
+["« Comment utiliser TikTok pour… » est une mauvaise problématique car :",["Trop longue","Elle contient la solution","Elle est ouverte","Elle cite la cible"],1],
+["Après la problématique viennent :",["Le PESTEL","Objectifs, cibles, message, moyens","Le SWOT","Le brief"],1],
+["Le contre-brief, c'est :",["La réponse finale","La reformulation de la demande par l'agence","Un refus","Le budget"],1]],
+cult:[
+["Informer, c'est une communication :",["Bilatérale","Unilatérale","Circulaire","Systémique"],1],
+["Le feed-back caractérise :",["L'information","La communication","Le bruit","Le canal"],1],
+["L'émetteur transforme son idée en message : c'est le",["Décodage","Codage","Bruit","Feed-back"],1],
+["Une mauvaise connexion internet est un bruit :",["Sémantique","Technique","Culturel","Psychologique"],1],
+["Un mot que le récepteur ne comprend pas est un bruit :",["Technique","Sémantique","Physique","Visuel"],1],
+["« Allô, vous m'entendez ? » relève de la fonction :",["Conative","Phatique","Poétique","Expressive"],1],
+["Un slogan qui rime relève de la fonction :",["Référentielle","Poétique","Phatique","Métalinguistique"],1],
+["« J'adore ce concert ! » relève de la fonction :",["Expressive","Conative","Phatique","Référentielle"],0],
+["« Le concert a lieu le 12 mai » relève de la fonction :",["Référentielle","Poétique","Expressive","Conative"],0],
+["Définir un mot relève de la fonction :",["Métalinguistique","Phatique","Conative","Poétique"],0],
+["En publicité, dominent les fonctions :",["Phatique et métalinguistique","Conative et poétique","Expressive et référentielle","Aucune"],1],
+["Shannon et Weaver étaient :",["Journalistes","Ingénieurs (Bell)","Psychologues","Publicitaires"],1],
+["Lasswell étudiait surtout :",["La propagande","Les télécoms","La psychiatrie","Le marketing digital"],0],
+["Limite du modèle de Lasswell :",["Trop circulaire","Récepteur passif","Trop de feed-back","Pas de canal"],1],
+["Limite du modèle de Shannon :",["Ignore le sens et le contexte","Trop relationnel","Pas de bruit","Pas d'émetteur"],0],
+["Relation symétrique selon Palo Alto :",["Hiérarchique","D'égalité","Inexistante","Écrite"],1],
+["Relation professeur / élève selon Palo Alto :",["Symétrique","Complémentaire","Linéaire","Nulle"],1],
+["Toute communication a un contenu et :",["Un prix","Une relation","Une affiche","Un média"],1],
+["Attention sélective :",["On retient tous les messages","On ne retient qu'une partie des messages","On oublie tout","On lit tout"],1],
+["Les lois de la Gestalt concernent :",["Le droit","La perception","L'économie","Le journalisme"],1],
+["La perception est :",["Objective","Subjective","Identique pour tous","Mesurable au mètre"],1],
+["Les « marques de l'énonciation » sont par exemple :",["Les pronoms je/nous, ici, aujourd'hui","Les logos","Les couleurs","Les prix"],0],
+["La Charte de Munich date de :",["1948","1971","1990","2019"],1],
+["L'AFP est :",["Une régie","Une agence de presse","Un parti","Une loi"],1],
+["Un reportage est :",["Un genre d'opinion","Un récit vivant depuis le terrain","Une brève","Un édito"],1],
+["L'angle d'un article, c'est :",["Le point de vue choisi pour traiter le sujet","La photo","Le titre","La signature"],0],
+["L'attaque d'un article, c'est :",["La conclusion","La première phrase qui accroche","Le chapeau","La signature"],1],
+["L'Arcom régule :",["La publicité alimentaire","L'audiovisuel et le numérique","Les prix","Les contrats"],1],
+["Une infox est :",["Une info vérifiée","Une fausse info diffusée pour tromper","Un éditorial","Une brève"],1],
+["La bulle de filtre vient :",["Des algorithmes","Des journalistes","Des imprimeurs","Des régies"],0],
+["Le clickbait est :",["Un titre racoleur pour générer des clics","Un outil de fact-checking","Un genre noble","Une agence"],0],
+["L'objectivité journalistique totale est :",["Facile","Impossible, on attend l'honnêteté","Obligatoire par la loi","Inutile"],1],
+["Un communiqué de presse s'adresse d'abord :",["Aux clients","Aux journalistes","Aux salariés","Aux actionnaires"],1],
+["Un communiqué de presse s'écrit :",["À la 1re personne, ton pub","À la 3e personne, ton neutre","En vers","En anglais"],1],
+["Une question ouverte en interview commence par :",["Est-ce que","Comment / Pourquoi","Oui ou non","Vrai ou faux"],1],
+["Sur un flyer, l'appel à l'action est :",["Le logo","« Réservez », « Contactez-nous »","La typo","Le papier"],1],
+["La pub persuasive voit le consommateur comme :",["Rationnel","Inconscient","Social","Conditionnable"],0],
+["La pub mécaniste repose sur :",["Les preuves","La répétition, jingles, slogans","L'inconscient","Le style de vie"],1],
+["La pub suggestive s'adresse :",["À la raison","À l'inconscient, aux désirs","Au portefeuille","Aux journalistes"],1],
+["La contre-plongée donne une impression de :",["Faiblesse","Puissance","Tristesse","Neutralité"],1],
+["Le gros plan sert surtout à :",["Montrer le décor","Créer de l'émotion","Donner le prix","Cacher le sujet"],1],
+["Sur une affiche, on lit souvent en :",["F","Z","Cercle","Diagonale inversée"],1],
+["La métaphore consiste à :",["Exagérer","Remplacer une chose par une autre","Opposer deux idées","Répéter"],1],
+["L'antithèse consiste à :",["Opposer deux idées","Répéter","Exagérer","Supprimer"],0],
+["La signature d'une annonce, c'est :",["Le visuel","Le logo et le slogan","Le texte","Le prix"],1],
+["Le préjugé est :",["Une croyance","Un jugement porté avant de connaître","Un acte","Une loi"],1],
+["L'ARPP régule :",["La presse","La publicité","Les contrats","Les salaires"],1],
+["L'opéra relève de la culture :",["De masse","Savante","Populaire","D'entreprise"],1],
+["Le hip-hop à ses débuts relève d'une :",["Culture savante","Sous-culture / contre-culture","Culture d'entreprise","Culture officielle"],1],
+["L'édito culturel est un texte :",["Neutre","D'opinion signé","Publicitaire","Juridique"],1]],
+sol:[
+["Behance et Pinterest sont des sources de veille :",["Juridique","Créative","Financière","Sociale"],1],
+["Feedly sert à :",["Lire des flux RSS","Faire des logos","Mesurer l'audience","Imprimer"],0],
+["Aller chercher soi-même l'info, c'est la veille :",["Push","Pull","Passive","Automatique"],1],
+["Surveiller les nouvelles règles sur l'influence, c'est la veille :",["Créative","Juridique","Technologique","Sociale"],1],
+["La « Veille Express » est :",["Un oral rapide présentant une tendance","Un logiciel","Un tableau de prix","Un contrat"],0],
+["Le code HEX sert pour :",["L'impression","Le web","Le Pantone","Le papier"],1],
+["Le noir évoque souvent :",["Le luxe, l'élégance","La nature","L'enfance","La promo"],0],
+["Le bleu évoque :",["Le danger","La confiance, le sérieux","La fête","La faim"],1],
+["Le rouge évoque :",["Le calme","La passion, l'urgence, la promo","La nature","La pureté"],1],
+["Le sens des couleurs dépend :",["De rien","De la culture","Du prix","De l'imprimeur"],1],
+["Bleu et blanc pour l'hygiène est :",["Une tendance","Un invariant","Un axe","Une promesse"],1],
+["Les typographies XXL récentes sont :",["Un invariant","Une tendance","Une loi","Un média"],1],
+["Rompre un invariant volontairement :",["Est interdit","Peut surprendre mais c'est risqué","Est obligatoire","N'a aucun effet"],1],
+["On peut proposer au client :",["Un seul moodboard imposé","2 ou 3 moodboards","Aucun moodboard","10 moodboards"],1],
+["Un avant/après relève de l'axe :",["Humour","Démonstration","Peur","Prestige"],1],
+["Un avis client relève de l'axe :",["Témoignage","Comparaison","Prestige","Choc"],0],
+["Raconter l'histoire du fondateur, c'est :",["Du storytelling","Du SEO","Une clause","Un invariant"],0],
+["Une pub de parfum utilise souvent l'axe :",["Démonstration","Prestige / rêve","Comparaison","Peur"],1],
+["La promesse de la copy strategy est :",["Le bénéfice principal pour la cible","Le prix","La typo","Le média"],0],
+["La copy strategy est rédigée par :",["L'imprimeur","L'agence et validée par l'annonceur","La régie","Le journaliste"],1],
+["Mobile first signifie :",["Concevoir d'abord pour le petit écran","Ignorer le mobile","Imprimer d'abord","Faire une appli"],0],
+["Sur le web, on met l'essentiel :",["À la fin","Au début","Au milieu","Nulle part"],1],
+["Le texte alternatif d'une image aide :",["Le référencement et l'accessibilité","L'impression","Le prix","La régie"],0],
+["Le CTR (taux de clic) =",["Clics / affichages","Achats / visites","Abonnés / posts","Likes / partages"],0],
+["Le taux de rebond mesure :",["Les visiteurs qui partent après une seule page","Les achats","Les abonnés","Les partages"],0],
+["Google Ads relève du :",["SEO","SEA","SMO","RSS"],1],
+["TikTok privilégie :",["Les articles longs","Les vidéos courtes verticales","Les PDF","Les affiches"],1],
+["LinkedIn sert surtout à :",["L'image pro, le B2B, le recrutement","Les jeux","Les recettes","Les mèmes"],0],
+["Une newsletter a besoin surtout :",["D'un objet accrocheur","D'un PDF","D'une vidéo de 30 min","D'un logo animé"],0],
+["Un site responsive :",["S'adapte à tous les écrans","Répond aux mails","Est payant","Est en noir et blanc"],0],
+["UX désigne :",["L'expérience utilisateur","Une typo","Un réseau","Un prix"],0],
+["La pomme d'Apple est un logo :",["Typographique","Symbole","Emblème","Monogramme"],1],
+["Le logo Google (le nom seul) est un :",["Logotype","Pictogramme","Emblème","Symbole"],0],
+["Une typo sans empattements évoque :",["Tradition","Modernité, lisibilité","Luxe ancien","Enfance"],1],
+["La charte graphique contient :",["Le budget","Logo, couleurs, typos, usages interdits","Les salaires","La cible"],1],
+["Une signalétique directionnelle utilise :",["Des flèches","Des slogans","Des promos","Des prix"],0],
+["À l'oral de projet, l'essentiel est de :",["Lire ses notes","Justifier chaque choix par la cible","Parler vite","Montrer seulement le résultat"],1]],
+cejm:[
+["L'offre augmente quand le prix :",["Baisse","Monte","Reste fixe","Disparaît"],1],
+["La demande baisse quand le prix :",["Monte","Baisse","Reste fixe","Est nul"],0],
+["Une hausse du revenu fait en général :",["Baisser la demande","Monter la demande","Baisser l'offre","Rien"],1],
+["Atomicité veut dire :",["Un seul vendeur","Beaucoup d'acheteurs et de vendeurs","Produits identiques","Information parfaite"],1],
+["Homogénéité veut dire :",["Produits identiques","Prix variés","Un seul acheteur","Libre entrée"],0],
+["Le prêt-à-porter est une concurrence :",["Pure et parfaite","Monopolistique","Monopole","Monopsone"],1],
+["Un seul acheteur face à de nombreux vendeurs :",["Monopole","Monopsone","Oligopole","Duopole"],1],
+["Enedis (distribution d'électricité) est un :",["Oligopole","Monopole","Marché parfait","Monopsone"],1],
+["L'éclairage public est :",["Un bien public","Un bien de luxe","Une externalité négative","Un monopsone"],0],
+["Le vendeur de voiture qui en sait plus que l'acheteur :",["Externalité","Asymétrie d'information","Bien public","Oligopole"],1],
+["L'Autorité de la concurrence sanctionne :",["Les ententes et abus de position dominante","Les vols","Les retards de livraison","Les grèves"],0],
+["La recherche est souvent une externalité :",["Positive","Négative","Nulle","Interdite"],0],
+["Principe « pollueur-payeur » =",["Une taxe pour corriger une externalité","Une subvention","Un monopole","Un contrat"],0],
+["Le contrat est défini à l'article :",["1101","1217","1240","1128"],0],
+["La liberté contractuelle est à l'article :",["1102","1128","1217","1101"],0],
+["La bonne foi est à l'article :",["1104","1101","1217","1112"],0],
+["Les sanctions de l'inexécution sont à l'article :",["1217","1103","1128","1101"],0],
+["Un mineur non émancipé manque de :",["Consentement","Capacité","Contenu licite","Bonne foi"],1],
+["Signer sous la menace, c'est :",["L'erreur","Le dol","La violence","La force majeure"],2],
+["Un contenu illicite entraîne :",["Nullité relative","Nullité absolue","Résolution","Clause pénale"],1],
+["Un vice du consentement entraîne :",["Nullité relative","Nullité absolue","Rien","Une amende"],0],
+["La nullité est :",["Pour l'avenir seulement","Rétroactive","Partielle toujours","Impossible"],1],
+["Suspendre sa prestation car l'autre n'exécute pas :",["Exception d'inexécution","Résolution","Nullité","Dol"],0],
+["La force majeure est :",["Prévisible","Imprévisible, irrésistible, extérieure","Volontaire","Contractuelle"],1],
+["Clause qui garde la propriété jusqu'au paiement :",["Réserve de propriété","Clause pénale","Confidentialité","Non-concurrence"],0],
+["Le devoir d'information est à l'article :",["1112-1","1101","1217","1240"],0],
+["Le syllogisme juridique : majeure =",["Les faits","La règle de droit","La solution","Le problème"],1],
+["Le syllogisme juridique : mineure =",["La règle","L'application aux faits","Le titre","La loi"],1],
+["Au sommet des sources écrites du droit :",["Le décret","La Constitution","La jurisprudence","Le contrat"],1],
+["La jurisprudence, c'est :",["L'ensemble des décisions de justice","Une loi","Un contrat","Un décret"],0],
+["Le PESTEL analyse le :",["Micro-environnement","Macro-environnement","Bilan","Contrat"],1],
+["Vinted face aux enseignes de mode, c'est la menace :",["Des fournisseurs","Des produits de substitution","Des clients","De l'État"],1],
+["Les clients sont des parties prenantes :",["Internes","Externes","Juridiques","Publiques"],1],
+["La RSE est :",["Obligatoire pour tous en totalité","L'intégration volontaire des enjeux sociaux et environnementaux","Un impôt","Une loi de 1971"],1],
+["Le lobbying sert à :",["Influencer l'environnement (pouvoirs publics)","Recruter","Imprimer","Fixer le PIB"],0],
+["Les facteurs de production sont :",["Travail et capital","Prix et quantité","Offre et demande","PIB et IDH"],0],
+["Une machine qui remplace des salariés : facteurs",["Complémentaires","Substituables","Identiques","Nuls"],1],
+["Le télétravail est une innovation :",["De produit","D'organisation","De matière","De marché"],1],
+["Une innovation incrémentale est :",["Une rupture totale","Une amélioration progressive","Une invention non vendue","Une loi"],1],
+["Les grappes d'innovations expliquent :",["Les cycles de croissance","L'IDH","Les contrats","Le chômage nul"],0],
+["Valeur ajoutée =",["CA − consommations intermédiaires","CA + salaires","Profit − impôts","PIB / habitants"],0],
+["Limite du PIB :",["Il compte le bénévolat","Il ignore les inégalités et l'environnement","Il mesure la santé","Il n'existe pas"],1],
+["L'IDH est compris entre :",["0 et 1","0 et 100","1 et 10","−1 et 1"],0],
+["Objectif d'inflation de la BCE :",["0 %","2 %","5 %","10 %"],1],
+["Augmenter les dépenses publiques, c'est une politique :",["Monétaire","Budgétaire de relance","De rigueur","Structurelle"],1],
+["Hausse des taux pour lutter contre l'inflation : politique",["Budgétaire","Monétaire","Structurelle","Industrielle"],1],
+["Le chômage se mesure par :",["Le taux de chômage","L'IDH","Le CTR","La balance commerciale"],0],
+["L'équilibre extérieur se mesure par :",["La balance commerciale","Le PIB","L'inflation","L'IDH"],0]],
+ang:[
+["« Un stagiaire » :",["an intern","an internal","a stager","a trainer"],0],
+["« Licencier » :",["to hire","to fire","to resign","to apply"],1],
+["« Postuler à un emploi » :",["to apply for a job","to postulate a job","to ask job","to candidate"],0],
+["« Une lettre de motivation » :",["a cover letter","a motivation mail","a reason letter","a CV letter"],0],
+["« Un entretien d'embauche » :",["a job interview","a job meeting","an embauche","a hiring talk"],0],
+["« Une augmentation » :",["a pay rise","a salary up","a raise pay","a money plus"],0],
+["« L'ordre du jour » :",["the minutes","the agenda","the schedule day","the order"],1],
+["« Questions diverses » :",["any other business","other questions","various asks","AOB only"],0],
+["To open a meeting :",["Let's get started","Let's wrap up","See you","Any questions"],0],
+["To interrupt politely :",["Stop talking","Sorry to interrupt, but…","Shut up","Wait me"],1],
+["To sum up :",["To begin with","To sum up / So we've agreed","By the way","For example"],1],
+["« Reporter (une réunion) » :",["to report","to postpone","to delay out","to put"],1],
+["« Comportemental (compétences) » :",["hard skills","soft skills","easy skills","sweet skills"],1],
+["« Isolement » :",["isolation","isolment","lonely","insulation"],0],
+["« Le droit à la déconnexion » :",["the right to disconnect","the law off","the disconnect right","the off duty"],0],
+["« Se former / monter en compétences » :",["to upskill","to upgrade me","to skill up job","to form"],0],
+["Opinion phrase :",["As far as I'm concerned","As long as","As soon as","As well as"],0],
+["Partly agreeing :",["I see what you mean, but…","Exactly!","No way","I agree totally"],0],
+["« Alors que » (contrast) :",["whereas","therefore","moreover","because"],0],
+["« Bien que » :",["although","so","then","unless"],0],
+["« Malgré » + noun :",["despite","although","whereas","however"],0],
+["Consequence connector :",["therefore","however","although","unlike"],0],
+["Addition connector :",["moreover","whereas","despite","unless"],0],
+["Correct :",["She work from home","She works from home","She working home","She do work home"],1],
+["Action en cours :",["I work on it now","I'm working on it now","I am work on it","I works on it"],1],
+["Correct :",["You should to check","You should check","You should checking","You should checks"],1],
+["Superlative of bad :",["baddest","the worst","the most bad","worse"],1],
+["Correct :",["It depends of you","It depends on you","It depend you","It depends at you"],1],
+["Correct :",["People is","People are","Peoples are","People be"],1],
+["« Tenir une réunion » :",["to make a meeting","to hold a meeting","to do a meeting","to take a meeting"],1],
+["« Eventually » :",["Éventuellement","Finalement","Actuellement","Rapidement"],1],
+["Correct :",["a work","a job","a working","an employ"],1],
+["Equal comparison :",["as productive as","more productive as","productive than","so productive like"],0],
+["« Je préfère X à Y » :",["I prefer X to Y","I prefer X than Y","I rather X Y","I like X more Y"],0]],
+esp:[
+["« Je suis en 1re année » :",["Estoy en primer año","Soy primero año","Tengo primer año","Hay primer año"],0],
+["« Le marketing m'intéresse » :",["Me interesa el marketing","Yo intereso marketing","Interesa me el marketing","Me intereso al marketing"],0],
+["« Je suis doué pour… » :",["Se me da bien…","Soy dotado…","Tengo bien…","Estoy bueno…"],0],
+["« Plus tard, j'aimerais travailler… » :",["En el futuro, me gustaría trabajar…","Más tarde, gusto trabajar…","Futuro trabajo…","Me gusta trabajado…"],0],
+["« Je n'ai pas compris » :",["No he entendido","No comprendo nada sí","No tengo entendido","No estoy entendido"],0],
+["« Parlez plus lentement » :",["¿Puede hablar más despacio?","Habla rápido","Puede hablar más alto","Más palabras"],0],
+["« Comment ça s'écrit ? » :",["¿Cómo se escribe?","¿Qué escribe?","¿Dónde escribe?","¿Cómo escribes tú?"],0],
+["« Qu'est-ce que ça veut dire ? » :",["¿Qué quiere decir?","¿Qué dice querer?","¿Cómo se llama?","¿Quién dice?"],0],
+["« Mes points forts sont… » :",["Mis puntos fuertes son…","Mis fuertes puntos están…","Mi fuerza es puntos…","Tengo puntos fuerte…"],0],
+["« Le stagiaire » :",["el becario","el estagiario","el pasante fijo","el aprendido"],0],
+["« Une offre d'emploi » :",["una oferta de empleo","una oferta de paro","un empleo ofrecido","una carta de trabajo"],0],
+["« À temps partiel » :",["a tiempo parcial","a tiempo partido","medio trabajo","parte tiempo"],0],
+["« Démissionner » :",["dimitir","despedir","contratar","dimisionar"],0],
+["« Licencier » :",["despedir","dimitir","contratar","licenciar al jefe"],0],
+["« Les horaires » :",["el horario","las horas fijas","el reloj","la jornada libre"],0],
+["« Le télétravail » :",["el teletrabajo","el trabajo tele","el telework","la distancia"],0],
+["« Le collègue » :",["el compañero de trabajo","el colega de clase","el amigo jefe","el socio fijo"],0],
+["« L'expérience professionnelle » :",["la experiencia laboral","la experiencia de trabajo duro","el pasado","la carrera libre"],0],
+["Formule d'appel d'une lettre :",["Estimado/a señor/a:","Hola amigo:","Querido jefe:","Buenas:"],0],
+["Formule finale d'une lettre :",["Atentamente,","Besos,","Chao,","Hasta luego,"],0],
+["« Sens de l'équipe » :",["espíritu de equipo","sentido de grupo","equipo mental","grupo de espíritu"],0],
+["« Je suis ponctuel » :",["Soy puntual","Estoy puntual","Tengo puntual","Hay puntual"],0],
+["« Je suis fatigué » (état) :",["Estoy cansado","Soy cansado","Tengo cansado","Hay cansado"],0],
+["« D'un côté… de l'autre… » :",["Por un lado… por otro lado…","De un lado… otro…","Un lado y lado","Por lado por lado"],0],
+["« Cependant » :",["Sin embargo","Por eso","Además","Así que"],0],
+["« De plus » :",["Además","Aunque","Sin embargo","Pues"],0],
+["« C'est pourquoi » :",["Por eso","Porque","Aunque","Además"],0],
+["Il est important que + :",["subjuntivo","indicativo","infinitivo","gerundio"],0],
+["« J'ai fait un stage » (passé récent) :",["He hecho unas prácticas","Hice hago prácticas","Hago hecho","He hacido"],0],
+["« Il faut envoyer le CV » (impersonnel) :",["Hay que enviar el CV","Tiene enviar","Hay enviar","Es que enviar"],0],
+["« Me encantan… » + :",["un nom pluriel","un nom singulier","rien","un verbe conjugué"],0],
+["Constipado =",["Constipé","Enrhumé","Content","Fatigué"],1],
+["Contestar =",["Contester","Répondre","Compter","Construire"],1],
+["La salida =",["La salade","La sortie","Le salaire","Le succès"],1],
+["Correct :",["Quiero de trabajar","Quiero trabajar","Quiero a trabajar","Quiero trabajo de"],1]]
+};
+const X2={
+strat:[
+["Mesurer la notoriété se fait surtout par :",["Sondages","Bilan comptable","Contrat","PESTEL"],0],
+["L'e-réputation se surveille via :",["Avis Google, réseaux sociaux","Le Code civil","Le Gantt","La régie"],0],
+["Un jingle relève de :",["L'identité visuelle","L'identité sonore","L'identité culturelle","La réputation"],1],
+["Le slogan d'une marque est aussi appelé :",["Baseline","Packshot","BAT","Brief"],0],
+["La notoriété qualifiée, c'est :",["Connaître seulement le nom","Savoir ce que fait la marque","Aimer la marque","Acheter souvent"],1],
+["Le planneur stratégique :",["Analyse et trouve l'insight","Imprime les affiches","Vend l'espace","Signe les contrats"],0],
+["Le média planner :",["Choisit les supports et le calendrier de diffusion","Dessine le logo","Écrit les textes","Gère la paie"],0],
+["Le chef de projet en agence :",["Fait le lien avec le client","Imprime","Vend l'espace","Code le site"],0],
+["Le dircom travaille :",["Chez l'annonceur","À la régie","Chez l'imprimeur","Dans un média"],0],
+["Un PERT fait apparaître :",["Le chemin critique","Le SWOT","La cible","Le budget"],0],
+["Des tâches réalisées en même temps sont :",["Parallèles","Antérieures","Critiques forcément","Inutiles"],0],
+["Le TD « Tarte aux pommes » illustre :",["L'ordonnancement d'un projet","La notoriété","Le PESTEL","La copy strategy"],0],
+["Oublier le BAT dans un planning, c'est :",["Un piège fréquent","Recommandé","Obligatoire","Sans importance"],0],
+["La PLV, c'est :",["Publicité sur le lieu de vente","Plan de livraison","Prix le plus vendu","Presse locale"],0],
+["Le marketing direct :",["S'adresse personnellement à la cible (mail, SMS)","Passe par la TV","Est un média","Est interdit"],0],
+["Un salon professionnel relève :",["Du hors-médias","Des 6 grands médias","Du SEA","Du PESTEL"],0],
+["La com financière s'adresse :",["Aux actionnaires et investisseurs","Aux enfants","Aux journalistes sportifs","Aux concurrents"],0],
+["La marque employeur vise :",["À attirer des candidats","À vendre un produit","À baisser les prix","À fixer le PIB"],0],
+["La com associative peut viser à :",["Collecter des dons","Faire du profit","Payer des dividendes","Fixer les taux"],0],
+["Dans un brief, on cherche le :",["Vrai besoin derrière la demande","Prix le plus bas","Nom du stagiaire","Slogan final"],0],
+["QQOQCCP sert à :",["Analyser une demande","Calculer un PIB","Faire un logo","Mesurer le CTR"],0],
+["« Le magasin est récent » pour Blackstore est plutôt :",["Une faiblesse","Une menace","Une opportunité","Une force externe"],0],
+["« Appui du groupe Intersport » est :",["Une force","Une menace","Une faiblesse","Une opportunité"],0],
+["« Emplacement aux Flâneries » est :",["Une force","Une menace","Une faiblesse","Rien"],0],
+["« Tendances qui changent vite » est :",["Une menace","Une force","Une faiblesse","Un objectif"],0],
+["Zalando pour Blackstore est un concurrent :",["Indirect (e-commerce)","Fournisseur","Partenaire","Interne"],0],
+["Analyser la com des concurrents sert à :",["Trouver un territoire de com libre","Fixer les salaires","Rédiger un contrat","Calculer l'IDH"],0],
+["Le diagnostic suit l'ordre :",["Atouts, problème central, leviers","Prix, produit, place","Brief, BAT, impression","Cible, budget, fin"],0],
+["La copy strategy intervient :",["Après la problématique, dans la recommandation","Avant le brief","Dans le PESTEL","Jamais"],0],
+["L'évaluation d'une campagne se fait avec :",["Des indicateurs (notoriété, abonnés, ventes)","Le Code civil","Le Gantt seul","Le PIB"],0]],
+cult:[
+["Le référent est :",["Ce dont parle le message","L'émetteur","Le canal","Le bruit"],0],
+["Le code doit être :",["Commun à l'émetteur et au récepteur","Secret","Payant","En anglais"],0],
+["Un panneau d'horaires relève plutôt de :",["L'information","La communication relationnelle","Palo Alto","La pub projective"],0],
+["Le non-verbal compte selon :",["Palo Alto","Shannon","Lasswell","Schumpeter"],0],
+["Watzlawick appartient à :",["L'école de Palo Alto","La cybernétique","Bell Labs","La BCE"],0],
+["Bateson appartient à :",["L'école de Palo Alto","Bell Labs","L'AFP","L'ARPP"],0],
+["La théorie de la « seringue hypodermique » suppose :",["Un effet direct du message","Un récepteur actif","Le feed-back","La relation"],0],
+["Le modèle de Shannon est aussi dit :",["Télégraphique / mathématique","Relationnel","Systémique","Projectif"],0],
+["La distorsion sélective :",["On interprète selon ce qu'on pense déjà","On retient tout","On ne voit rien","On lit en Z"],0],
+["La loi de proximité (Gestalt) :",["Le cerveau regroupe les éléments proches","Les couleurs chaudes avancent","Le texte doit être court","Le prix baisse"],0],
+["Le blanc peut être la couleur du deuil :",["Dans certains pays d'Asie","Partout","Nulle part","En France uniquement"],0],
+["Le « quatrième pouvoir » désigne :",["La presse / les médias","La justice","Le Sénat","La BCE"],0],
+["Une brève est :",["Une info très courte sans commentaire","Une enquête","Un édito","Une chronique"],0],
+["Une enquête est :",["Une investigation longue","Une brève","Un slogan","Un flyer"],0],
+["La chronique est :",["Un point de vue régulier d'un auteur","Une info neutre","Une brève","Un communiqué"],0],
+["Les 5W en anglais :",["Who, What, Where, When, Why","Win, Work, Wait, Want, Why","Web, Word, Wall, Way, War","Aucun"],0],
+["Protéger ses sources est un devoir :",["Du journaliste (Charte de Munich)","De l'annonceur","Du lecteur","De la régie"],0],
+["Concentration verticale des médias :",["Toute la chaîne, de la production à la diffusion","Plusieurs médias du même type","Un seul journal","Une radio libre"],0],
+["Concentration horizontale :",["Plusieurs médias du même type","Toute la chaîne","Aucun média","Un seul support"],0],
+["Risque de la concentration :",["Perte de pluralisme, autocensure","Plus de diversité","Prix plus bas","Plus de journalistes"],0],
+["La mésinformation :",["Fausse info partagée sans vouloir tromper","Fausse info volontaire","Info vérifiée","Publicité"],0],
+["Un deepfake est :",["Une image ou vidéo truquée par IA","Un journal","Une brève","Une loi"],0],
+["L'infobésité :",["Surcharge d'informations","Manque d'info","Info vérifiée","Régime"],0],
+["Recherche d'image inversée sert à :",["Vérifier l'origine d'une image","Retoucher","Imprimer","Payer"],0],
+["Les Décodeurs du Monde font :",["Du fact-checking","De la pub","Du lobbying","Du SEA"],0],
+["Le bandeau LinkedIn doit :",["Montrer ton univers pro","Être vide","Être une photo de vacances","Contenir ton adresse"],0],
+["Le « À propos » LinkedIn s'écrit :",["À la 1re personne","À la 3e personne","En vers","En majuscules"],0],
+["LinkedIn est un outil de :",["Personal branding","Comptabilité","Impression","Fact-checking"],0],
+["Méthode Cornell : la colonne de gauche contient :",["Mots-clés et questions","Le résumé","Les notes brutes","Le budget"],0],
+["Méthode Cornell : la bande du bas contient :",["Le résumé","Les notes","Les dessins","Rien"],0],
+["Un communiqué de presse fait idéalement :",["Une page","Dix pages","Une ligne","Trois pages"],0],
+["La rubrique « À propos » d'un communiqué présente :",["L'émetteur","Le journaliste","Le lecteur","La concurrence"],0],
+["La question miroir en interview :",["Reprend les derniers mots","Est fermée","Est piège","Est écrite"],0],
+["L'USP est :",["La proposition unique de vente","Un média","Un réseau","Une loi"],0],
+["Le packshot est :",["La photo du produit","Le slogan","Le logo","La signature"],0],
+["L'hyperbole :",["Exagération","Opposition","Répétition","Omission"],0],
+["L'ellipse :",["On ne montre pas tout, le lecteur complète","On exagère","On oppose","On répète"],0],
+["La connotation est :",["Le sens suggéré","Le sens littéral","Le prix","Le cadrage"],0],
+["Plan d'ensemble :",["Montre le décor, le contexte","Montre un détail","Montre les yeux","Montre le prix"],0],
+["Une image trop choquante risque de :",["Faire détourner le regard","Toujours convaincre","Être interdite partout","Augmenter le PIB"],0],
+["Culture d'entreprise :",["Valeurs, rites, codes d'une organisation","Culture de masse","Art savant","Mode"],0],
+["L'interculturalité impose de :",["Adapter le message aux codes de chaque culture","Garder le même message partout","Traduire mot à mot","Ignorer la culture"],0],
+["Un bad buzz peut venir :",["D'un stéréotype qui choque","D'un bon slogan","D'un logo clair","D'une promo"],0],
+["Inclusivité en pub :",["Montrer la diversité pour casser les stéréotypes","Exclure une cible","Utiliser des clichés","Ne montrer personne"],0]],
+sol:[
+["Cannes Lions est :",["Un festival de prix publicitaires","Une loi","Une régie","Un réseau social"],0],
+["La bibliothèque publicitaire Meta sert à :",["Voir les pubs des concurrents","Imprimer","Payer","Coder"],0],
+["Un tableau de veille contient :",["Source, date, type, contenu, intérêt","Salaire, poste","Prix, stock","Notes de cours"],0],
+["Une source fiable a :",["Un auteur, une date, une réputation","Pas d'auteur","Une date inconnue","Beaucoup de pubs"],0],
+["La veille doit être :",["Mise à jour régulièrement","Faite une fois","Secrète","Payante"],0],
+["Savonnerie du Midi : tendance repérée",["Packaging épuré, messages éco-responsables","Néon et luxe","Humour noir","Prix cassés"],0],
+["Le vert évoque, pour une savonnerie :",["Le naturel","Le danger","Le luxe","La vitesse"],0],
+["Le jaune évoque :",["Joie, optimisme, attention","Deuil","Calme","Sérieux"],0],
+["Le violet évoque :",["Mystère, raffinement","Nature","Promo","Danger"],0],
+["Le blanc évoque :",["Pureté, simplicité","Colère","Fête","Danger"],0],
+["Pantone sert à :",["Référencer une couleur précise","Mesurer l'audience","Écrire un brief","Faire un PERT"],0],
+["Le moodboard sert à :",["Faire valider une ambiance au client","Fixer le prix","Signer le contrat","Mesurer la notoriété"],0],
+["Un moodboard réussi est :",["Cohérent et justifié","Un mélange de tout","Sans couleurs","Sans images"],0],
+["L'axe humour sert à :",["Être mémorisé","Faire peur","Comparer les prix","Informer juridiquement"],0],
+["L'axe peur / choc est typique de :",["La prévention (sécurité routière)","Le luxe","La mode","Les jouets"],0],
+["L'axe valeurs / engagement met en avant :",["La RSE de la marque","Le prix","La promo","Le stock"],0],
+["Le bénéfice consommateur est :",["Ce que la cible y gagne concrètement","Le profit de la marque","Le prix","Le slogan"],0],
+["Les contraintes de la copy strategy :",["Charte, mentions légales, budget, format","Le PIB","Les salaires","La météo"],0],
+["Écrire pour le web : un paragraphe =",["Une idée","Dix idées","Une page","Un mot"],0],
+["Les intertitres web doivent contenir :",["Des mots-clés","Des émojis seulement","Des prix","Rien"],0],
+["La méta-description sert :",["Au référencement","À l'impression","Au contrat","À la paie"],0],
+["SMO, c'est :",["L'optimisation sur les réseaux sociaux","Le référencement payant","Un logo","Une typo"],0],
+["Instagram privilégie :",["Visuels, carrousels, Reels","Articles juridiques","PDF","Fax"],0],
+["Facebook est fort pour :",["Communauté locale, événements","Recrutement B2B uniquement","Vidéos de 2 h","Impression"],0],
+["Un jeu-concours sert à :",["Créer de l'engagement","Baisser le PIB","Signer un contrat","Écrire un brief"],0],
+["Accessibilité web :",["Contraste, sous-titres, texte alternatif","Couleurs fluo partout","Texte en image","Petite police"],0],
+["La portée, c'est :",["Le nombre de personnes touchées","Le nombre de clics","Le CA","Le prix"],0],
+["Taux d'engagement :",["Interactions / portée","Clics / ventes","Abonnés / prix","Pages / visites"],0],
+["Page « Un jour, une escale » : étape 1",["Accrocher","Payer","Signer","Imprimer"],0],
+["Storytelling sur une escale viking sert à :",["Faire rêver","Donner le prix","Fixer le contrat","Mesurer le CTR"],0],
+["Un monogramme est fait :",["D'initiales","D'un dessin","D'un slogan","D'une photo"],0],
+["Starbucks (nom dans un cercle) est un :",["Emblème","Logotype","Monogramme","Pictogramme"],0],
+["Typo manuscrite évoque :",["Proximité, créativité","Rigueur juridique","Technologie","Froideur"],0],
+["Typo avec empattements (serif) évoque :",["Tradition, sérieux","Enfance","Jeu vidéo","Fluo"],0],
+["Zone de protection d'un logo :",["Espace vide autour du logo","Copyright","Fond noir","Prix"],0],
+["Signalétique d'identification :",["Nom d'un espace","Flèche","Horaires","Règlement"],0],
+["Signalétique : où la placer ?",["Aux points de décision, à hauteur des yeux","Au plafond","Derrière les portes","Au sol uniquement"],0],
+["Pictogrammes en signalétique :",["Compréhensibles sans texte","Illisibles","Toujours en anglais","Interdits"],0],
+["À l'oral de projet, on termine par :",["Le recul : limites, améliorations","Le prix","Une blague","Rien"],0],
+["Vectoriel signifie :",["Image redimensionnable sans perte","Photo pixelisée","Texte","Vidéo"],0]],
+cejm:[
+["Une pénurie fait :",["Monter le prix","Baisser le prix","Rien","Disparaître la demande"],0],
+["Une surproduction fait :",["Baisser le prix","Monter le prix","Rien","Disparaître l'offre"],0],
+["Élasticité-prix faible :",["Produit de première nécessité","Produit de luxe","Loisir","Gadget"],0],
+["Transparence du marché :",["Tout le monde a la même information","Prix secrets","Un seul vendeur","Produits différents"],0],
+["Libre entrée :",["On peut entrer et sortir du marché librement","Entrée payante","Interdite","Réservée à l'État"],0],
+["Les entreprises cherchent à se différencier pour :",["Échapper à la concurrence par les prix","Payer plus d'impôts","Baisser leurs marges","Rien"],0],
+["Une entente sur les prix est :",["Interdite et sanctionnée","Obligatoire","Recommandée","Un contrat valide"],0],
+["Le contrat sécurise l'entreprise car :",["Il fixe par écrit droits et obligations","Il est gratuit","Il est oral","Il supprime la concurrence"],0],
+["La rupture abusive des négociations peut :",["Engager la responsabilité","Rien entraîner","Créer un contrat","Annuler le PIB"],0],
+["Offre + acceptation =",["Formation du contrat","Nullité","Résolution","Clause pénale"],0],
+["Effet relatif du contrat :",["Obligations seulement entre les parties","Valable pour tous","Sans effet","Pour l'État"],0],
+["Acheter un tableau qu'on croit authentique, c'est :",["L'erreur","Le dol","La violence","La force majeure"],0],
+["Cacher volontairement un défaut :",["Le dol","L'erreur","La violence","Le bon droit"],0],
+["Abus de dépendance économique :",["Une forme de violence","Une erreur","Un dol","Un droit"],0],
+["Nullité relative : qui peut la demander ?",["La partie protégée","Tout le monde","L'État seul","Personne"],0],
+["Nullité absolue : qui peut la demander ?",["Toute personne intéressée","Seulement le vendeur","Personne","Le juge seul"],0],
+["Restitutions :",["On rend ce qu'on a reçu après nullité","On garde tout","On paie double","On signe à nouveau"],0],
+["Résolution du contrat :",["Le contrat prend fin pour inexécution","Le contrat est nul dès l'origine","Le contrat continue","Clause pénale"],0],
+["Dommages et intérêts servent à :",["Réparer le préjudice","Punir l'État","Créer un contrat","Payer la TVA"],0],
+["Clause limitative de responsabilité :",["Plafonne les dommages et intérêts","Interdit la concurrence","Garde la propriété","Fixe le tribunal"],0],
+["Clause de non-concurrence doit être :",["Limitée dans le temps et l'espace","Illimitée","Orale","Secrète"],0],
+["Clause attributive de juridiction :",["Choisit le tribunal compétent","Fixe le prix","Fixe les salaires","Protège les sources"],0],
+["Contrat agence/annonceur : clé pour les créations",["Cession des droits d'auteur","Clause de rigueur","IDH","PIB"],0],
+["Problème juridique : il est formulé :",["Sous forme de question générale","Avec les noms","Comme une affirmation","Sans rapport au cas"],0],
+["Répondre en CEJM : structure",["Notion, application au cas, conclusion","Conclusion seulement","Récit libre","Liste de mots"],0],
+["Le micro-environnement inclut :",["Clients, fournisseurs, concurrents","L'inflation","Les lois","Le climat"],0],
+["Pouvoir de négociation des fournisseurs fort quand :",["Ils sont peu nombreux et puissants (Nike)","Ils sont très nombreux","Ils sont petits","Jamais"],0],
+["6e force parfois ajoutée à Porter :",["L'État","La météo","Le PIB","La BCE"],0],
+["Les attentes des parties prenantes peuvent être :",["Contradictoires","Toujours identiques","Nulles","Secrètes"],0],
+["La société à mission vient de :",["La loi PACTE (2019)","La Charte de Munich","Le Code civil de 1804","Kaldor"],0],
+["S'adapter à l'environnement, c'est :",["Modifier offre, prix, organisation","Ignorer les changements","Fermer","Faire du lobbying"],0],
+["Capital humain :",["Les compétences des travailleurs","Les machines","L'argent","Les bâtiments"],0],
+["Capital technique :",["Machines, bâtiments, logiciels","Compétences","Salaires","Clients"],0],
+["1 000 affiches en 10 h : productivité horaire",["100 affiches/heure","10 affiches/heure","1 000 affiches/heure","10 000"],0],
+["Les gains de productivité permettent :",["Baisser les prix, hausser salaires et profits","Rien","Plus de chômage obligatoirement","Moins de croissance"],0],
+["Innovation de procédé :",["Nouvelle façon de produire (chaîne de montage)","Nouveau produit","Nouveau marché","Nouvelle loi"],0],
+["Vendre en ligne à l'international :",["Innovation de débouché (marché)","De produit","De matière","De procédé"],0],
+["Le smartphone à sa sortie :",["Innovation de produit","D'organisation","De débouché","De matière"],0],
+["Schumpeter met au centre :",["L'entrepreneur innovateur","L'État","La BCE","Le consommateur"],0],
+["Streaming remplaçant les vidéoclubs illustre :",["La destruction créatrice","L'inflation","Le monopsone","Le dol"],0],
+["Croissance sans développement possible si :",["Les richesses ne profitent pas à tous","Le PIB baisse","L'IDH vaut 1","Jamais"],0],
+["Le PNUD a créé :",["L'IDH","Le PIB","La BCE","Le PESTEL"],0],
+["Politique de rigueur :",["Réduire dépenses et inflation","Augmenter les dépenses","Baisser les taux","Distribuer des primes"],0],
+["Relancer la croissance peut créer :",["De l'inflation","Du chômage forcément","Une baisse du PIB","Rien"],0],
+["Politique structurelle :",["Réformes de long terme (formation, recherche)","Taux d'intérêt","Impôts ponctuels","Contrats"],0],
+["Crédit d'impôt recherche est une politique :",["Structurelle","Monétaire","De rigueur","Commerciale"],0]],
+ang:[
+["« Le personnel » :",["staff","personal","persons","employees only"],0],
+["« Un employeur » :",["an employer","an employee","an employ","a boss job"],0],
+["« Un salarié » :",["an employee","an employer","a salaried","a worker boss"],0],
+["« À temps plein » :",["full-time","all-time","full job","plain time"],0],
+["« Une mission / tâche » :",["an assignment","a mission job","an assign","a duty work"],0],
+["« Charge de travail » :",["workload","work charge","job weight","work load up"],0],
+["« Respecter une échéance » :",["to meet a deadline","to respect a deadline","to keep a date","to follow time"],0],
+["« Déléguer » :",["to delegate","to deleguate","to give job","to pass"],0],
+["« Prioriser » :",["to prioritise","to priority","to first","to order up"],0],
+["« Fiable » :",["reliable","fiable","trusty","relying"],0],
+["« Visioconférence » :",["a video call","a visio","a tele meeting","a screen call"],0],
+["« Se connecter » :",["to log in","to connect me","to enter in","to sign"],0],
+["« Un appareil » :",["a device","an apparel","a machine phone","a gadget only"],0],
+["« Logiciel » :",["software","logiciel","soft","programmation"],0],
+["« Les données » :",["data","donnees","datas","givens"],0],
+["« Automatiser » :",["to automate","to automatise","to auto","to robot"],0],
+["« Épuisement professionnel » :",["burnout","tiredness job","exhaust","overwork out"],0],
+["« Travail hybride » :",["hybrid work","mixed job","half work","double work"],0],
+["Remote team tip :",["Hold regular check-ins","Never talk","Ignore goals","Hide results"],0],
+["Strong opinion :",["I'm convinced that…","Maybe…","I don't know","Whatever"],0],
+["Disagree politely :",["I'm afraid I disagree","You're stupid","No","Shut up"],0],
+["« Je préférerais » :",["I'd rather","I'd better","I'd prefer than","I rather"],0],
+["« Cause » connector :",["due to","therefore","however","although"],0],
+["Example connector :",["for instance","whereas","therefore","despite"],0],
+["Conclusion connector :",["all in all","moreover","whereas","because"],0],
+["« Actuellement » :",["currently","actually","eventually","presently not"],0],
+["Must expresses :",["Obligation","Possibility","Advice","Ability"],0],
+["Might expresses :",["Uncertain possibility","Obligation","Order","Habit"],0],
+["Can expresses :",["Ability / possibility","Obligation","Past","Future only"],0],
+["Comparative of cheap :",["cheaper","more cheap","cheapest","cheaply"],0],
+["Superlative of flexible :",["the most flexible","the flexiblest","more flexible","flexiblier"],0],
+["Habit sentence :",["I work from home on Mondays","I'm working from home on Mondays always","I work now","I am work"],0],
+["Correct :",["I've worked here for two years","I work here since two years","I worked here since 2 years","I'm working here for since"],0],
+["« Advice » (count.) :",["a piece of advice","an advice","advices","one advices"],0]],
+esp:[
+["« Je suis français » :",["Soy francés","Estoy francés","Tengo francés","Hay francés"],0],
+["« J'adore… » :",["Me encanta…","Yo encanto…","Me encanto…","Encanto me…"],0],
+["« Mon point faible » :",["mi punto débil","mi punto flojo fuerte","mi débil","mi falta"],0],
+["« Ben… / Voyons… » (gagner du temps) :",["Pues… / A ver…","Sí sí","Hola","Adiós"],0],
+["« C'est comme… » :",["Es como…","Está como…","Hay como…","Tiene como…"],0],
+["« Chercher du travail » :",["buscar trabajo","encontrar trabajar","pedir paro","hacer empleo"],0],
+["« Le patron / la patronne » :",["el jefe / la jefa","el patrón fijo","el dueño de casa","el padre"],0],
+["« Le candidat » :",["el candidato","el candidat","el postulador","el pidiente"],0],
+["« Postuler à un poste » :",["presentarse a un puesto","postular un trabajo fijo","pedir paro","dimitir"],0],
+["« La journée de travail » :",["la jornada laboral","el día trabajo","la jornada libre","el horario libre"],0],
+["« Les compétences » :",["las competencias","las competiciones","los poderes","las ganas"],0],
+["« Une entreprise » :",["una empresa","una entreprisa","un negocio fijo","una compañía de tren"],0],
+["« Un CDD » :",["un contrato temporal","un contrato indefinido","un paro","una oferta fija"],0],
+["CV : « Formation académique » =",["Les études","Les loisirs","L'expérience","Les langues"],0],
+["CV : « Aficiones » =",["Loisirs","Langues","Diplômes","Salaires"],0],
+["« Langue maternelle » :",["lengua materna","idioma madre","lengua de mamá","primera lengua fija"],0],
+["« Je me permets de vous écrire pour… » :",["Me dirijo a ustedes para…","Escribo a vos…","Te mando…","Hola, quiero…"],0],
+["« Je reste à votre disposition » :",["Quedo a su disposición","Estoy disponible siempre","Me quedo aquí","Te espero"],0],
+["« Pourquoi voulez-vous travailler avec nous ? » :",["¿Por qué quiere trabajar con nosotros?","¿Para qué trabajas?","¿Dónde trabaja?","¿Cuándo trabaja?"],0],
+["« Où vous voyez-vous dans 5 ans ? » :",["¿Dónde se ve dentro de cinco años?","¿Qué ve en cinco años?","¿Cómo está en 5?","¿Dónde vive?"],0],
+["« Je suis d'accord avec toi » :",["Estoy de acuerdo contigo","Soy de acuerdo contigo","Tengo acuerdo","Estoy acuerdo de ti"],0],
+["« Tu as raison » :",["Tienes razón","Eres razón","Estás razón","Hay razón"],0],
+["« À mon avis » :",["En mi opinión","A mi aviso","En mi aviso","Por mi idea"],0],
+["« Donc » :",["así que","aunque","sin embargo","además"],0],
+["« Bien que » :",["aunque","porque","pues","así"],0],
+["Ser s'emploie pour :",["Identité, profession, caractère","Lieu","État passager","Émotion"],0],
+["Estar s'emploie pour :",["Lieu, état temporaire, émotion","Profession","Origine","Identité"],0],
+["« L'année dernière j'ai travaillé » :",["El año pasado trabajé","El año pasado he trabajo","El año pasado trabajaba siempre","Trabajé el año siguiente"],0],
+["Irrégulier de hacer (yo) :",["hago","haco","hazo","hagué"],0],
+["Irrégulier de tener (yo) :",["tengo","teno","tieno","tenco"],0],
+["Irrégulier de poder (yo) :",["puedo","podo","pudo","poedo"],0],
+["« Me gustan » + :",["un pluriel","un singulier","un infinitif","rien"],0],
+["El sistema est :",["masculin","féminin","neutre","pluriel"],0],
+["La empresa es grande y :",["moderna","moderno","modernos","modernas"],0]]
+};
+for(const k in X2)X[k]=(X[k]||[]).concat(X2[k]);
+const F2={
+strat:[["Notoriété spontanée","Citer la marque sans aide."],["Notoriété assistée","Reconnaître la marque dans une liste."],["Top of mind","Marque citée en premier spontanément."],["Réputation","Ce que le public dit de la marque."],["Audio-branding","Identité sonore : logo sonore, jingle, musique."],["Annonceur","Organisation qui communique et paie."],["Agence de communication","Conseille l'annonceur : analyse, recommande une stratégie, crée les messages."],["Agence média","Choisit les médias et achète l'espace."],["Brief","Demande écrite de l'annonceur à l'agence."],["Recommandation","Réponse stratégique et créative de l'agence."],["Contre-brief","Reformulation de la demande par l'agence."],["Média / support","Famille (radio) / titre précis (NRJ)."],["Rétroplanning","Planning construit à rebours depuis l'échéance."],["Jalon","Étape clé de validation (BAT, validation client)."],["BAT","Bon à tirer : validation avant impression."],["Triangle des contraintes","Coût, délai, qualité."],["Gantt","Barres de tâches sur un calendrier."],["Hors-médias","RP, événementiel, promo, marketing direct, PLV, sponsoring."],["Sponsoring / mécénat","Retour commercial attendu / soutien désintéressé."],["SMART","Spécifique, mesurable, atteignable, réaliste, temporel."],["Cœur de cible","La cible prioritaire."],["Cible secondaire","Relais d'opinion, prescripteurs, presse."],["Concurrence directe","Même offre, même cible (Courir, Snipes)."],["Concurrence indirecte","Autre offre, même besoin (Zara, Zalando)."],["Problématique","Question ouverte qui pose l'enjeu, sans solution."],["QQOQCCP","Qui, quoi, où, quand, comment, combien, pourquoi."]],
+cult:[["Informer","Transmettre un contenu, sens unique."],["Communiquer","Créer une relation avec échange et feed-back."],["Bruit","Tout ce qui perturbe la transmission."],["Codage / décodage","Mettre en message / interpréter le message."],["Référent","Ce dont parle le message."],["Fonction conative","Centrée sur le récepteur : faire agir."],["Fonction phatique","Maintenir le contact (« Allô ? »)."],["Fonction poétique","Centrée sur la forme du message (rimes, slogans)."],["Fonction expressive","Centrée sur l'émetteur, ses émotions."],["Fonction métalinguistique","Centrée sur le code (définir un mot)."],["Watzlawick","Palo Alto : « On ne peut pas ne pas communiquer »."],["Relation symétrique / complémentaire","Égalité / hiérarchie."],["Attention sélective","On ne retient qu'une partie des messages."],["Gestalt","Le cerveau regroupe : proximité, similarité, clôture."],["Angle","Point de vue choisi pour traiter un sujet."],["Chapeau","Résumé en gras sous le titre (5W)."],["Éditorial","Opinion signée qui engage le journal."],["Reportage","Récit vivant depuis le terrain."],["Concentration des médias","Médias détenus par peu de propriétaires."],["Pluralisme","Diversité des médias et des opinions."],["Arcom","Régulateur de l'audiovisuel et du numérique."],["Infox","Fausse information diffusée pour tromper."],["Bulle de filtre","Algorithmes qui confirment nos opinions."],["Communiqué de presse","1 page, 3e personne, chapeau, citation, contact presse."],["Méthode Cornell","Notes à droite, mots-clés à gauche, résumé en bas."],["Pub persuasive","Arguments rationnels, preuves."],["Pub projective","Identification à un style de vie."],["Pub mécaniste","Répétition, slogans, jingles."],["Plongée / contre-plongée","Écrase / valorise le sujet."],["Discrimination","Acte de traitement défavorable, puni par la loi."]],
+sol:[["Veille créative","Campagnes, graphisme, couleurs, typos, formats."],["Veille technologique","Outils, supports, réseaux, IA."],["Veille juridique","Lois de la com : droit à l'image, d'auteur, loi Evin."],["Tableau de veille","Source, date, type, contenu, intérêt."],["Note de veille","Synthèse courte des infos clés."],["Pantone","Référence couleur précise pour l'impression."],["HEX","Code couleur pour le web."],["Bleu","Confiance, calme, sérieux."],["Vert","Nature, écologie, santé."],["Noir","Luxe, élégance, puissance."],["Rouge","Passion, urgence, promotion."],["Promesse","Bénéfice principal annoncé à la cible."],["Preuve","Ce qui rend la promesse crédible."],["Bénéfice consommateur","Ce que la cible y gagne concrètement."],["Ton","La manière de parler du message."],["Axe démonstration","Prouver l'efficacité (avant/après)."],["Axe témoignage","Un client ou une personnalité parle."],["Lecture en F","Balayage d'une page web."],["Mobile first","Concevoir d'abord pour le petit écran."],["Taux de conversion","Visiteurs qui font l'action voulue."],["Taux de rebond","Visiteurs qui partent après une page."],["CTR","Clics / affichages."],["Logotype","Logo typographique (le nom seul)."],["Logo mixte","Symbole + nom."],["Charte graphique","Logo, couleurs, typos, zones, interdits."],["Serif / sans serif","Tradition / modernité et lisibilité."],["Signalétique","Orienter et informer dans un lieu."],["Déclinable","Le logo marche en petit et en noir et blanc."]],
+cejm:[["Offre","Quantité que les producteurs veulent vendre à un prix donné."],["Demande","Quantité que les consommateurs veulent acheter à un prix donné."],["Élasticité-prix","Sensibilité de la demande au prix."],["Concurrence pure et parfaite","Atomicité, homogénéité, libre entrée, transparence, mobilité."],["Concurrence monopolistique","Nombreux vendeurs, produits différenciés."],["Monopole","Un seul vendeur."],["Monopsone","Un seul acheteur."],["Bien public","On ne peut exclure personne : personne ne le paie spontanément."],["Asymétrie d'information","Une partie en sait plus que l'autre."],["Autorité de la concurrence","Sanctionne ententes et abus de position dominante."],["Art. 1101","Définition du contrat."],["Art. 1102","Liberté contractuelle."],["Art. 1103","Force obligatoire du contrat."],["Art. 1104","Bonne foi."],["Art. 1217","Sanctions de l'inexécution."],["Erreur","Fausse représentation de la réalité."],["Violence","Contrainte physique ou morale."],["Nullité relative / absolue","Intérêt privé / intérêt général."],["Exception d'inexécution","Suspendre sa prestation."],["Force majeure","Imprévisible, irrésistible, extérieure."],["Clause pénale","Somme fixée à l'avance si inexécution."],["Réserve de propriété","Vendeur propriétaire jusqu'au paiement."],["Syllogisme","Faits, problème, règle, application, solution."],["Parties prenantes","Internes (salariés…) et externes (clients…)."],["RSE","Enjeux sociaux et environnementaux intégrés volontairement."],["Loi PACTE (2019)","Raison d'être et société à mission."],["Combinaison productive","Façon d'associer travail et capital."],["Valeur ajoutée","CA − consommations intermédiaires."],["Politique budgétaire","État : dépenses publiques, impôts."],["Politique monétaire","BCE : taux d'intérêt."]],
+ang:[["an intern / a trainee","un stagiaire"],["an employee / an employer","un salarié / un employeur"],["to hire / to fire","embaucher / licencier"],["to apply for a job","postuler"],["a cover letter","une lettre de motivation"],["a pay rise","une augmentation"],["the agenda","l'ordre du jour"],["any other business","questions diverses"],["to postpone","reporter"],["workload","charge de travail"],["to delegate","déléguer"],["soft skills","compétences comportementales"],["reliable","fiable"],["a video call","une visioconférence"],["a device","un appareil"],["software","logiciel"],["burnout","épuisement professionnel"],["the right to disconnect","le droit à la déconnexion"],["to upskill","se former"],["isolation","l'isolement"],["Let's get started","Commençons"],["Let's wrap up","Terminons"],["Sorry to interrupt, but…","Désolé de vous interrompre, mais…"],["I'm afraid I disagree","Je crains de ne pas être d'accord"],["although","bien que"],["despite + noun","malgré"],["therefore","donc / par conséquent"],["moreover","de plus"],["currently","actuellement"],["actually","en fait"]],
+esp:[["Tengo … años","J'ai … ans"],["Vivo en…","J'habite à…"],["Estudio…","J'étudie…"],["Me interesa…","… m'intéresse"],["Se me da bien…","Je suis doué pour…"],["¿Puede repetir?","Pouvez-vous répéter ?"],["No entiendo","Je ne comprends pas"],["¿Qué significa…?","Que signifie… ?"],["el becario","le stagiaire"],["la oferta de empleo","l'offre d'emploi"],["buscar trabajo","chercher du travail"],["a tiempo parcial","à temps partiel"],["un contrato temporal","un CDD"],["dimitir","démissionner"],["el horario","les horaires"],["el teletrabajo","le télétravail"],["el compañero de trabajo","le collègue"],["la experiencia laboral","l'expérience professionnelle"],["Estimado/a señor/a:","Madame, Monsieur,"],["Atentamente","Cordialement"],["Quedo a su disposición","Je reste à votre disposition"],["Estoy de acuerdo","Je suis d'accord"],["Tienes razón","Tu as raison"],["Sin embargo","Cependant"],["Además","De plus"],["Por eso","C'est pourquoi"],["Aunque","Bien que"],["Ser / estar","Identité, profession / lieu, état"],["Hay que + inf.","Il faut…"],["contestar","répondre (faux ami)"]]
+};
+for(const k in F2)S[k].flash=S[k].flash.concat(F2[k]);
+/* Notions hors « Chapitres travaillés » : exclues de l'appli */
+const BONUS=/Jakobson|fonction (conative|phatique|po[ée]tique|expressive|r[ée]f[ée]rentielle|m[ée]talinguistique)|^Fonction |Gestalt|Munich|Arcom|ARPP|m[ée]caniste|suggestive|SMART|PERT|planneur|m[ée]dia planner|concepteur|directeur artistique|dircom|chef de projet en agence|PESO|SEO|SEA|SMO|CTR|rebond|conversion|port[ée]e|engagement|CMJN|RVB|HEX|Pantone|logotype|monogramme|embl[èe]me|pomme d'Apple|logo Google|Starbucks|serif|empattements|vectoriel|zone de protection|Logo mixte|Cannes|Feedly|Meta|Behance|Porter|6e force|Kaldor|carr[ée] magique|PACTE|soci[ée]t[ée] [àa] mission|BCE|mon[ée]taire|Enedis|PNUD|[Aa]rt\. ?1\d{3}|l'article|USP|Watzlawick|Bateson|sym[ée]trique|seringue|Mobile first|Responsive|UX|mobile first/;
+const isB=q=>BONUS.test(q[0]+' '+q[1].join(' '));
+for(const k in S){S[k].quiz=S[k].quiz.map(z=>[z[0],z[1].filter(q=>!isB(q))]).filter(z=>z[1].length>=3);S[k].flash=S[k].flash.filter(f=>!BONUS.test(f[0]+' '+f[1]))}
+for(const k in X)X[k]=X[k].filter(q=>!isB(q));
+for(const k in X){const a=X[k];for(let i=0,n=1;i<a.length;i+=10,n++)S[k].quiz.push(['Série '+n,a.slice(i,i+10)])}
+const X3=[
+["Les 15-35 ans amateurs de streetwear de La Roche-sur-Yon sont pour Blackstore :",["La cible principale","La cible secondaire","Un relais","Un fournisseur"],0,"Ce sont les personnes que la campagne veut toucher directement."],
+["Parmi la cible principale, les personnes prioritaires forment :",["Le cœur de cible","La cible secondaire","Les prescripteurs","Le public interne"],0,"Le cœur de cible concentre le plus d'efforts."],
+["Un influenceur local qui parle de Blackstore fait partie de :",["La cible secondaire","Le cœur de cible","L'annonceur","La régie"],0,"Il influence l'achat sans être forcément client."],
+["La presse locale (Ouest-France) est pour Blackstore :",["Une cible secondaire (relais)","Le cœur de cible","Un concurrent direct","L'annonceur"],0,"Les journalistes sont des relais d'opinion."],
+["Les parents qui paient pour les plus jeunes sont :",["Une cible secondaire","Le cœur de cible","Des concurrents","Des prestataires"],0,"Ils influencent ou financent l'achat."],
+["Décrire une cible par l'âge, le sexe et le lieu, ce sont des critères :",["Socio-démographiques","Comportementaux","Juridiques","Financiers"],0,"Les critères de style de vie sont comportementaux."],
+["Décrire une cible par ses centres d'intérêt et ses réseaux sociaux, ce sont des critères :",["Comportementaux / style de vie","Socio-démographiques","Géographiques seulement","Légaux"],0,"On décrit ce qu'elle aime et comment elle vit."],
+["« Notre cible, c'est tout le monde » est :",["Une erreur : la cible doit être précise","Une bonne réponse","Obligatoire","Le cœur de cible"],0,"Une cible trop large ne sert à rien."],
+["Le cœur de cible et la cible secondaire se distinguent car :",["Le cœur de cible achète, la secondaire influence","Ils sont identiques","La secondaire achète plus","Le cœur de cible est la presse"],0,"C'est le piège le plus fréquent."],
+["L'agence de communication :",["Conseille l'annonceur, recommande une stratégie, crée les messages","Vend l'espace des médias","Imprime les affiches","Diffuse les messages"],0,"La régie vend l'espace, l'imprimeur fabrique."],
+["Blackstore, qui demande de l'aide pour sa communication, est :",["L'annonceur","L'agence","La régie","Le média"],0,"L'annonceur communique et paie."],
+["Ouest-France est :",["Un support","Une régie","Un annonceur","Une agence de communication"],0,"La presse est le média, Ouest-France le support."],
+["Le photographe qui réalise le shooting de la campagne est :",["Un prestataire technique","Une régie","L'annonceur","Un média"],0,"Les prestataires fabriquent ce qui a été conçu."],
+["Pour Blackstore, le vrai besoin derrière la demande est :",["Se faire connaître localement","Changer de logo","Baisser les prix","Fermer le magasin"],0,"Le magasin est encore trop peu connu après plus d'un an."],
+["Dans l'analyse de la demande, « Combien ? » renvoie :",["Au budget","À la cible","Au lieu","Au problème"],0,"On cherche le budget disponible."],
+["Dans l'analyse de la demande, « Où ? » renvoie pour Blackstore :",["À La Roche-sur-Yon, aux Flâneries","Au budget","Aux concurrents","Au logo"],0,"La zone géographique de l'action."],
+["L'identité de marque, c'est :",["Ce que la marque émet","Ce que le public pense","Ce que le public dit","Le nombre de clients"],0,"L'image est perçue, la réputation est dite."],
+["Le mur de chaussures de Blackstore relève de :",["Son identité physique (le magasin)","Sa réputation","Son PESTEL","Sa notoriété"],0,"L'aménagement du magasin fait partie de l'identité."],
+["Le logo noir et jaune de Blackstore relève de :",["L'identité visuelle","L'identité sonore","La réputation","Le cœur de cible"],0,"Logo, couleurs et typo sont visuels."],
+["La musique diffusée dans un magasin relève de :",["L'identité sonore (audio-branding)","L'identité visuelle","La réputation","Le hors-médias"],0,"Elle fait reconnaître la marque sans la voir."],
+["Une marque très connue mais mal vue a :",["Une forte notoriété et une mauvaise image","Une faible notoriété","Une bonne image","Aucune identité"],0,"Notoriété et image sont deux choses différentes."],
+["Le positionnement, c'est :",["La place voulue dans l'esprit de la cible face aux concurrents","La cible","Le prix","Le logo"],0,"Positionnement ≠ cible."],
+["Dans un Gantt, deux barres qui se chevauchent montrent :",["Des tâches en parallèle","Une erreur","Un jalon","Le budget"],0,"Elles se déroulent en même temps."],
+["« Validation du client » dans un planning est :",["Un jalon","Une marge","Un concurrent","Un média"],0,"C'est une étape clé de validation."],
+["On ne peut pas imprimer avant :",["Le BAT","Le brief","Le bilan","La diffusion"],0,"Le BAT valide le document avant impression."],
+["Ajouter des tâches sans plus de temps ni de budget affecte :",["La qualité","Rien","La notoriété","La cible"],0,"Triangle coût-délai-qualité."],
+["Un objectif « augmenter la fréquentation du magasin » est :",["Conatif","Cognitif","Affectif","Institutionnel"],0,"Il fait agir la cible."],
+["Un objectif « associer Blackstore à un univers urbain désirable » est :",["Affectif","Cognitif","Conatif","Interne"],0,"Il fait aimer la marque."],
+["La problématique se rédige :",["Après le diagnostic","Avant l'analyse de la marque","À la place du SWOT","Avant le PESTEL"],0,"Elle découle du diagnostic."],
+["Dans le SWOT, « prix élevés selon les marques » est pour Blackstore :",["Une faiblesse","Une menace","Une opportunité","Une force"],0,"C'est interne à l'enseigne."]
+];
+{const base=S.strat.quiz.filter(z=>/^Série /.test(z[0])).length;const a=X3.filter(q=>!isB(q));for(let i=0,n=base+1;i<a.length;i+=10,n++)S.strat.quiz.push(['Série '+n,a.slice(i,i+10)])}
+const K=Object.keys(S),app=document.getElementById('app');
+const LANG=['ang','esp'];
+const MODES={all:{n:'Toutes les matières',k:K},multi:{n:'Multi-matière (sans langues)',k:K.filter(k=>!LANG.includes(k))}};K.forEach(k=>MODES[k]={n:S[k].n,k:[k]});
+const survPool=m=>MODES[m].k.flatMap(s=>S[s].quiz.flatMap(z=>z[1]).map(q=>({q,s})));
+const SB='https://ebsbtbihvbnxqokvoifq.supabase.co',SK='sb_publishable_sE84N2_YwXSUwnSrM3iOVw_usKDbwD3';
+const rpc=(fn,body)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json()});
+let DB=true,UID=null,SEC=null,LB=[],online=true;
+try{UID=localStorage.getItem('bts_id');SEC=localStorage.getItem('bts_secret');if(!UID){UID=crypto.randomUUID();SEC=crypto.randomUUID();localStorage.setItem('bts_id',UID);localStorage.setItem('bts_secret',SEC)}}catch(e){UID=crypto.randomUUID();SEC=crypto.randomUUID()}
+const loadLB=()=>rpc('leaderboard').then(r=>{const g={};(r||[]).forEach(x=>{if(!x.pseudo)return;const k=x.pseudo.trim().toLowerCase();const e=g[k]||(g[k]={id:x.id,pseudo:x.pseudo,scores:{}});if(x.id===UID)e.id=UID;const sc=x.survival||{};for(const m in sc)if(typeof sc[m]==='number')e.scores[m]=Math.max(e.scores[m]||0,sc[m])});LB=Object.values(g);const b=document.getElementById('board');if(b)drawBoard(b.dataset.m)}).catch(()=>{online=false});const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('btsrev')||'{}')}catch(e){}
+let syncT=null;
+const push=()=>rpc('save_player',{p_id:UID,p_secret:SEC,p_pseudo:store.pseudo||null,p_progress:store,p_survival:store.sv||{}});
+const save=()=>{try{localStorage.setItem('btsrev',JSON.stringify(store))}catch(e){}clearTimeout(syncT);syncT=setTimeout(()=>push().catch(()=>{}),800)};
+rpc('get_player',{p_id:UID,p_secret:SEC}).then(r=>{const p=r&&r[0];if(p&&p.progress){const o=p.progress;for(const k in o){if(k==='sv'){store.sv=store.sv||{};for(const m in o.sv)store.sv[m]=Math.max(store.sv[m]||0,o.sv[m])}else if(typeof o[k]==='number'&&typeof store[k]==='number')store[k]=Math.max(store[k],o[k]);else if(store[k]==null)store[k]=o[k]}try{localStorage.setItem('btsrev',JSON.stringify(store))}catch(e){}if(view==='home')home()}else push().catch(()=>{})}).catch(()=>{});
+loadLB();
+const best=(s,i)=>store['v'+s+'-'+i];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const allQ=k=>(k?[k]:K).flatMap(s=>S[s].quiz.flatMap(z=>z[1].map(q=>({q,s}))));
+let view='home';
+
+const md=t=>{let h='',sec=null,inT=false,list=null,secs=[];const il=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
+ const close=()=>{if(list){h+=`</${list}>`;list=null}if(inT){h+='</tbody></table></div>';inT=false}};
+ t.split('\n').forEach(L=>{
+  if(L.startsWith('## ')){close();if(sec)h+='</section>';const id='s'+secs.length;secs.push([id,L.slice(3)]);h+=`<section id="${id}"><h2><em>${secs.length}</em>${il(L.slice(3))}</h2>`;sec=1;return}
+  if(L.startsWith('#### ')){close();h+=`<h4>${il(L.slice(5))}</h4>`;return}
+  if(L.startsWith('|')){if(list){h+=`</${list}>`;list=null}const c=L.split('|').slice(1,-1).map(x=>x.trim());if(!inT){h+='<div class="tbl"><table><thead><tr>'+c.map(x=>`<th>${il(x)}</th>`).join('')+'</tr></thead><tbody>';inT=true}else h+='<tr>'+c.map(x=>`<td>${il(x)}</td>`).join('')+'</tr>';return}
+  const m=L.match(/^(\d+)\. (.*)/);
+  if(L.startsWith('- ')||m){if(inT){h+='</tbody></table></div>';inT=false}const k=m?'ol':'ul';if(list!==k){if(list)h+=`</${list}>`;h+=`<${k}>`;list=k}h+=`<li>${il(m?m[2]:L.slice(2))}</li>`;return}
+  close();
+  if(L.startsWith('! '))h+=`<div class="warn"><b>Piège :</b> ${il(L.slice(2))}</div>`;
+  else if(L.startsWith('> '))h+=`<div class="ex">${il(L.slice(2))}</div>`;
+  else if(L.trim())h+=`<p>${il(L)}</p>`;
+ });close();if(sec)h+='</section>';return{h,secs}};
+function ficheHome(){
+  app.innerHTML=`<h1>Fiches de révision</h1><p class="sub" style="margin-bottom:20px">Uniquement ce que tu as vu en cours, chapitre par chapitre.</p><div class="grid">${K.map(s=>`<button class="card sj" style="--c:${COL[s]};text-align:left" data-fi="${s}"><span class="chip">${esc(S[s].n)}</span><h3>Fiche ${esc(S[s].n)}</h3><small class="sub">${md(FICHE[s]).secs.map(x=>esc(x[1])).join(' · ')}</small></button>`).join('')}</div>`;
+  app.querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>fiche(b.dataset.fi));
+}
+function fiche(s){
+  view='fiche';document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==='fiche'));
+  const r=md(FICHE[s]);
+  app.innerHTML=`<article class="fiche" style="--c:${COL[s]}"><button class="ghost" id="bk" style="display:flex;margin-bottom:14px">← Toutes les fiches</button><span class="chip">${esc(S[s].n)}</span><h1 style="margin-top:8px">${esc(S[s].n)}</h1><nav class="fnav">${r.secs.map(x=>`<a href="#${x[0]}">${esc(x[1])}</a>`).join('')}</nav>${r.h}<div class="row" style="margin-top:10px"><button class="prim" id="gq">S'entraîner en quiz</button><button id="gf">Flashcards</button></div></article>`;
+  document.getElementById('bk').onclick=ficheHome;document.getElementById('gq').onclick=()=>{tab('quiz');document.getElementById('q-'+s)?.scrollIntoView()};document.getElementById('gf').onclick=()=>{tab('flash');flash(s)};
+  app.querySelectorAll('.fnav a').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({behavior:'smooth'})});
+  window.scrollTo(0,0);
+}
+function tab(v){view=v;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));({home,fiche:ficheHome,quiz:quizList,flash:flashHome,surv:survHome})[v]();window.scrollTo(0,0)}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.v)};
+
+function prog(s){const n=S[s].quiz.length;let sum=0,done=0;S[s].quiz.forEach((z,i)=>{const b=best(s,i);if(b!=null){sum+=b;done++}});return{n,done,avg:done?sum/done:null}}
+function home(){
+  let tot=0,cnt=0;K.forEach(s=>S[s].quiz.forEach((z,i)=>{const b=best(s,i);if(b!=null){tot+=b;cnt++}}));
+  const nq=K.reduce((a,s)=>a+S[s].quiz.length,0);
+  app.innerHTML=`<div class="hero"><div><h1>Prêt pour le BTS blanc ?</h1><p class="sub">Lis une fiche, entraîne-toi en quiz, puis vise le record en mode survie.</p></div><div class="stats"><div class="stat"><b>${cnt?(tot/cnt).toFixed(1):'–'}/20</b><span>Moyenne de tes meilleures notes</span></div><div class="stat"><b>${cnt}/${nq}</b><span>Quiz réalisés</span></div><div class="stat"><b>${store.surv||0}</b><span>Record en mode survie</span></div></div>
+  </div><h2>Tes matières</h2><div class="grid">${K.map(s=>{const p=prog(s);return`<div class="card sj" style="--c:${COL[s]}"><span class="chip">${esc(S[s].n)}</span><div class="meter"><i style="width:${p.avg==null?0:p.avg*5}%"></i></div><small class="sub">${p.avg==null?'Pas encore de note':'Moyenne '+p.avg.toFixed(1)+'/20'} · ${p.done}/${p.n} quiz</small><div class="row"><button class="prim" data-go="quiz" data-s="${s}">Quiz</button><button data-go="flash" data-s="${s}">Flashcards</button><button data-go="fi" data-s="${s}">Fiche</button></div></div>`}).join('')}</div>`;
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='fi')return fiche(b.dataset.s);tab(b.dataset.go);if(b.dataset.go==='flash')flash(b.dataset.s);else document.getElementById('q-'+b.dataset.s)?.scrollIntoView()});
+}
+function quizList(){
+  app.innerHTML=`<h1>Quiz</h1><p class="sub">6 à 10 questions par quiz, note sur 20. Ta meilleure note est gardée : refais-les jusqu'à 20.</p><div class="grid" style="margin-top:16px">${K.map(s=>`<div class="card sj" id="q-${s}" style="--c:${COL[s]}"><span class="chip">${esc(S[s].n)}</span>${S[s].quiz.map((z,i)=>{const b=best(s,i);return`<div class="qz"><div>${esc(z[0])}<br><small>${b==null?'Jamais fait':'Meilleure note'}</small> ${b!=null?`<span class="tag ${b>=16?'ok':''}">${b}/20</span>`:''}</div><button class="prim" data-s="${s}" data-i="${i}">${b==null?'Commencer':'Refaire'}</button></div>`}).join('')}<button data-mix="${s}">Quiz mélangé (toute la matière)</button></div>`).join('')}</div>`;
+  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>runQuiz(b.dataset.s,+b.dataset.i));
+  app.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>runQuiz(b.dataset.mix,-1));
+}
+function runQuiz(s,i){
+  const qs=i<0?shuffle(allQ(s).map(x=>x.q)).slice(0,10):shuffle(S[s].quiz[i][1]);
+  const title=i<0?'Quiz mélangé':S[s].quiz[i][0];let k=0,ok=0;const errs=[];
+  const show=()=>{
+    if(k>=qs.length)return end();
+    const [q,o,c,ex]=qs[k];const order=shuffle(o.map((t,j)=>({t,j})));
+    app.innerHTML=`<div class="play" style="--c:${COL[s]}"><div class="bar"><span>${esc(title)}</span><span>Question ${k+1}/${qs.length}</span></div><div class="meter"><i style="width:${k/qs.length*100}%"></i></div><p style="margin:14px 0 0"><span class="chip" style="--c:${COL[s]};font-size:15px">${esc(S[s].n)}</span></p><p class="q">${esc(q)}</p><div class="opts">${order.map((x,n)=>`<button class="opt" data-j="${x.j}"><kbd>${'ABCD'[n]}</kbd><span>${esc(x.t)}</span></button>`).join('')}</div><div id="fb"></div></div>`;
+    const btns=[...app.querySelectorAll('.opt')];
+    btns.forEach(b=>b.onclick=()=>{
+      if(app.querySelector('.opt[disabled]'))return;const j=+b.dataset.j,good=j===c;
+      btns.forEach(x=>{x.disabled=true;if(+x.dataset.j===c)x.classList.add('right')});
+      if(good)ok++;else{b.classList.add('wrong');errs.push([q,o[c],ex])}
+      document.getElementById('fb').innerHTML=`<div class="fb"><strong class="${good?'g':'r'}">${good?'Bonne réponse.':'Faux.'}</strong> ${esc(ex||'')}</div><div class="row" style="margin-top:14px"><button class="prim" id="nx">${k+1<qs.length?'Question suivante':'Voir ma note'}</button></div>`;
+      document.getElementById('nx').onclick=()=>{k++;show()};document.getElementById('nx').focus();
+    });
+  };
+  const end=()=>{
+    const note=Math.round(ok/qs.length*20);
+    if(i>=0){const key='v'+s+'-'+i;if(store[key]==null||note>store[key])store[key]=note;save()}
+    app.innerHTML=`<div class="play"><p class="sub">${esc(S[s].n)} · ${esc(title)}</p><div class="big">${note}/20</div><p>${ok} bonne${ok>1?'s':''} réponse${ok>1?'s':''} sur ${qs.length}. ${note>=16?'Très bien, tu maîtrises.':note>=10?'Correct, revois tes erreurs.':'À retravailler : relis la fiche.'}</p>${errs.length?`<h2>Tes erreurs</h2><ol class="errs">${errs.map(e=>`<li><b>${esc(e[0])}</b><br>Bonne réponse : ${esc(e[1])}${e[2]?'. '+esc(e[2]):''}</li>`).join('')}</ol>`:''}<div class="row"><button class="prim" id="re">Refaire ce quiz</button><button id="bk">Retour aux quiz</button><button id="of">Revoir la fiche</button></div></div>`;
+    document.getElementById('re').onclick=()=>runQuiz(s,i);document.getElementById('of').onclick=()=>fiche(s);document.getElementById('bk').onclick=()=>tab('quiz');
+  };
+  show();
+}
+function flashHome(){
+  app.innerHTML=`<h1>Flashcards</h1><p class="sub">Retourne la carte, puis dis si tu savais. Les cartes ratées reviennent à la fin du paquet.</p><div class="grid" style="margin-top:16px">${K.map(s=>`<div class="card sj" style="--c:${COL[s]}"><span class="chip">${esc(S[s].n)}</span><h3>${S[s].flash.length} cartes</h3><button class="prim" data-f="${s}">Réviser</button></div>`).join('')}</div>`;
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>flash(b.dataset.f));
+}
+function flash(s){
+  let deck=shuffle(S[s].flash),known=0;const total=deck.length;
+  const show=()=>{
+    if(!deck.length){app.innerHTML=`<div class="play"><div class="big">Fini</div><p>Toutes les cartes de ${esc(S[s].n)} sont sues.</p><div class="row"><button class="prim" id="re">Recommencer</button><button id="bk">Autres matières</button></div></div>`;document.getElementById('re').onclick=()=>flash(s);document.getElementById('bk').onclick=()=>tab('flash');return}
+    const [f,b]=deck[0];
+    app.innerHTML=`<div class="play" style="--c:${COL[s]}"><div class="bar"><span class="chip">${esc(S[s].n)}</span><span>${known}/${total} sues</span></div><div class="flip" id="fl" tabindex="0" role="button" aria-label="Retourner la carte"><div class="fc" id="fc"><div class="face">${esc(f)}<small>Touche pour retourner</small></div><div class="face back">${esc(b)}</div></div></div><div class="row"><button id="ko">Je ne savais pas</button><button class="prim" id="okb">Je savais</button><button id="tn">Retourner</button></div></div>`;
+    const fc=document.getElementById('fc'),t=()=>fc.classList.toggle('on');
+    document.getElementById('fl').onclick=t;document.getElementById('tn').onclick=t;
+    document.getElementById('fl').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}};
+    document.getElementById('okb').onclick=()=>{deck.shift();known++;show()};
+    document.getElementById('ko').onclick=()=>{deck.push(deck.shift());show()};
+  };
+  show();
+}
+const rk=m=>(store.sv||{})[m]||0;
+const modeSel=(id,v)=>`<select id="${id}">${Object.keys(MODES).map(m=>`<option value="${m}" ${m===v?'selected':''}>${esc(MODES[m].n)}</option>`).join('')}</select>`;
+function survHome(m){
+  m=m||store.lastMode||'multi';
+  app.innerHTML=`<div class="play"><h1>Mode survie</h1><p>Les questions s'enchaînent tant que tu réponds juste. À la première erreur, c'est fini. Le mode multi-matière mélange stratégie, culture de la com, solutions de com et CEJM, sans les langues.</p><div class="row">${modeSel('sm',m)}<button class="prim" id="go">Lancer</button></div><p class="sub" id="pc"></p><h2 style="margin-top:24px">Classement</h2><div id="board" data-m="${m}"></div></div>`;
+  const sm=document.getElementById('sm'),upd=()=>{document.getElementById('pc').textContent=survPool(sm.value).length+' questions dans ce mode · ton record : '+rk(sm.value);drawBoard(sm.value)};
+  sm.onchange=upd;upd();loadLB();
+  document.getElementById('go').onclick=()=>{store.lastMode=sm.value;save();surv(sm.value)};
+}
+function drawBoard(m){
+  const b=document.getElementById('board');if(!b)return;b.dataset.m=m;
+  if(!online){b.innerHTML=`<p class="sub">Classement indisponible (pas de connexion). Ton record perso : ${rk(m)}.</p>`;return}
+  const rows=LB.filter(r=>r&&r.pseudo&&r.scores&&typeof r.scores[m]==='number'&&r.scores[m]>0).sort((a,b)=>b.scores[m]-a.scores[m]).slice(0,20);
+  b.innerHTML=rows.length?`<ol class="board">${rows.map((r,i)=>`<li${r.id===UID||(store.pseudo&&r.pseudo.toLowerCase()===store.pseudo.toLowerCase())?' class="me"':''}><b class="n">${i+1}</b><span>${esc(String(r.pseudo||'Anonyme').slice(0,20))}</span><b>${esc(r.scores[m])}</b></li>`).join('')}</ol>`:`<p class="sub">Personne n'est encore classé dans « ${esc(MODES[m].n)} ». Sois le premier !</p>`;
+}
+function surv(m){
+  let pool=shuffle(survPool(m)),score=0;
+  const show=()=>{
+    if(!pool.length)pool=shuffle(survPool(m));
+    const {q:[q,o,c,ex],s}=pool.shift();const order=shuffle(o.map((t,j)=>({t,j})));
+    app.innerHTML=`<div class="play"><div class="bar"><span>${esc(MODES[m].n)}</span><span>Record ${rk(m)}</span></div><div class="lives">${score}</div><span class="chip" style="--c:${COL[s]};font-size:15px">${esc(S[s].n)}</span><p class="q">${esc(q)}</p><div class="opts">${order.map((x,n)=>`<button class="opt" data-j="${x.j}"><kbd>${'ABCD'[n]}</kbd><span>${esc(x.t)}</span></button>`).join('')}</div><div id="fb"></div></div>`;
+    const btns=[...app.querySelectorAll('.opt')];
+    btns.forEach(b=>b.onclick=()=>{
+      if(app.querySelector('.opt[disabled]'))return;
+      btns.forEach(x=>{x.disabled=true;if(+x.dataset.j===c)x.classList.add('right')});
+      if(+b.dataset.j===c){score++;setTimeout(show,550)}
+      else{b.classList.add('wrong');const rec=score>rk(m);if(rec){store.sv=store.sv||{};store.sv[m]=score;store.surv=Math.max(store.surv||0,score);save()}
+        document.getElementById('fb').innerHTML=`<div class="fb"><strong class="r">Perdu.</strong> Bonne réponse : ${esc(o[c])}. ${esc(ex||'')}</div><div class="big" style="margin-top:16px">${score}</div><p>${rec?'Nouveau record perso !':'Ton record : '+rk(m)}</p>
+        <div class="card" style="margin:14px 0"><b>Partager au classement</b><div class="row"><input id="ps" maxlength="20" placeholder="Ton pseudo" value="${esc(store.pseudo||'')}" style="flex:1 1 180px"><button class="prim" id="sh">Publier mon score</button></div><small class="sub" id="shm"></small></div>
+        <div class="row"><button class="prim" id="re">Rejouer</button><button id="bk">Voir le classement</button></div>`;
+        document.getElementById('sh').onclick=()=>share(m,score);
+        document.getElementById('re').onclick=()=>surv(m);document.getElementById('bk').onclick=()=>survHome(m);}
+    });
+  };
+  show();
+}
+async function share(m,score){
+  const msg=document.getElementById('shm'),p=document.getElementById('ps').value.trim().slice(0,20);
+  if(!p){msg.textContent='Entre un pseudo.';return}
+  store.pseudo=p;store.sv=store.sv||{};store.sv[m]=Math.max(store.sv[m]||0,score);
+  try{localStorage.setItem('btsrev',JSON.stringify(store))}catch(e){}
+  document.getElementById('sh').disabled=true;
+  try{await push();await loadLB();msg.textContent='Publié ! Ton meilleur score dans ce mode : '+store.sv[m]+'.'}
+  catch(e){msg.textContent='Pas de connexion : réessaie dans un moment.';document.getElementById('sh').disabled=false}
+}
+document.addEventListener('keydown',e=>{const n='abcd'.indexOf(e.key.toLowerCase());if(n<0)return;const b=app.querySelectorAll('.opt')[n];if(b&&!b.disabled)b.click()});
+home();
+}
+</script>
+</body>
+</html>
