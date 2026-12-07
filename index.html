@@ -122,6 +122,7 @@ a{color:inherit}
 .tile.done .ts{background:var(--c);color:#fff}
 @media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #inst[hidden]{display:none!important}
+.disc{margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--soft);background:var(--plane);border-radius:10px;padding:8px 12px;max-width:560px}
 /* fiches */
 .fiche{max-width:760px;margin:0 auto}
 .fnav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;margin-bottom:8px;scrollbar-width:none}
@@ -1326,7 +1327,7 @@ function prog(s){const n=S[s].quiz.length;let sum=0,done=0;S[s].quiz.forEach((z,
 function home(){
   let tot=0,cnt=0;K.forEach(s=>S[s].quiz.forEach((z,i)=>{const b=best(s,i);if(b!=null){tot+=b;cnt++}}));
   const nq=K.reduce((a,s)=>a+S[s].quiz.length,0);
-  app.innerHTML=`<div class="hero"><div><h1>Prêt pour le BTS blanc ?</h1><p class="sub">Lis une fiche, entraîne-toi en quiz, puis vise le record en mode survie.</p></div><div class="stats"><div class="stat"><b>${cnt?(tot/cnt).toFixed(1):'–'}/20</b><span>Moyenne de tes meilleures notes</span></div><div class="stat"><b>${cnt}/${nq}</b><span>Quiz réalisés</span></div><div class="stat"><b>${store.surv||0}</b><span>Record en mode survie</span></div></div>
+  app.innerHTML=`<div class="hero"><div><h1>Prêt pour le BTS blanc ?</h1><p class="sub">Lis une fiche, entraîne-toi en quiz, puis vise le record en mode survie.</p><p class="disc">⚠️ Contenu non vérifié par les profs : les fiches et les questions sont basées sur le programme du BTS Communication. En cas de doute, ton cours fait foi.</p></div><div class="stats"><div class="stat"><b>${cnt?(tot/cnt).toFixed(1):'–'}/20</b><span>Moyenne de tes meilleures notes</span></div><div class="stat"><b>${cnt}/${nq}</b><span>Quiz réalisés</span></div><div class="stat"><b>${store.surv||0}</b><span>Record en mode survie</span></div></div>
   </div><h2>Tes matières</h2><div class="grid">${K.map(s=>{const p=prog(s);return`<div class="card sj" style="--c:${COL[s]}"><span class="chip">${esc(S[s].n)}</span><div class="meter"><i style="width:${p.avg==null?0:p.avg*5}%"></i></div><small class="sub">${p.avg==null?'Pas encore de note':'Moyenne '+p.avg.toFixed(1)+'/20'} · ${p.done}/${p.n} quiz</small><div class="row"><button class="prim" data-go="quiz" data-s="${s}">Quiz</button><button data-go="flash" data-s="${s}">Flashcards</button><button data-go="fi" data-s="${s}">Fiche</button></div></div>`}).join('')}</div>`;
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='fi')return fiche(b.dataset.s);tab(b.dataset.go);if(b.dataset.go==='flash')flash(b.dataset.s);else document.getElementById('q-'+b.dataset.s)?.scrollIntoView()});
 }
